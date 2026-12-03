@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anirudra Singh - UI/UX & Multidisciplinary Designer</title>
+<title>Anirudra Singh — UI/UX & Multidisciplinary Designer</title>
+<link rel="icon" type="image/png" sizes="32x32" href="Images/misc/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Images/misc/favicon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="Images/misc/favicon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,9 +40,39 @@
 
   /* ---- Page container ---- */
   .page{
+    position:relative;
+    z-index:1;
     max-width:720px;
     margin:0 auto;
     padding:0 24px 150px;
+  }
+  /* dashed vertical grid lines on the left and right edges of the column */
+  .page::before,
+  .page::after{
+    content:'';
+    position:absolute;
+    top:0; bottom:0;
+    width:1px;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+  }
+  .page::before{ left:0; }
+  .page::after{ right:0; }
+
+  /* ---- Banner video (top of the column) ---- */
+  .banner{
+    position:relative;
+    margin:0 -24px;
+    aspect-ratio:3 / 1;
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .banner video{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 55%;
   }
 
   /* ---- Dock navbar (bottom center) ---- */
@@ -119,7 +152,8 @@
 
   /* ---- Hero profile (no card, on background) ---- */
   .hero-profile{
-    padding:72px 0 52px;
+    padding:28px 0 52px;
+    border:0;
     display:flex;
     flex-direction:column;
     align-items:flex-start;
@@ -132,7 +166,7 @@
   }
   .avatar-lg{
     width:72px; height:72px;
-    border-radius:50%;
+    border-radius:18px;
     overflow:hidden;
     border:1px solid var(--rule);
     background:linear-gradient(135deg, #2A2A2A, #0A0A0A);
@@ -144,8 +178,8 @@
   }
   .status-dot{
     position:absolute;
-    bottom:0px;
-    right:-4px;
+    bottom:-6px;
+    right:-6px;
     width:22px; height:22px;
     border-radius:50%;
     background:#2ED958;
@@ -265,9 +299,18 @@
 
   /* ---- Sections ---- */
   section{
+    position:relative;
     padding:48px 0;
-    border-top:1px solid var(--rule);
     scroll-margin-top:24px;
+  }
+  /* dashed horizontal grid line at the top of every section, meeting the side lines */
+  section::before{
+    content:'';
+    position:absolute;
+    top:0; left:-24px; right:-24px;
+    height:1px;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(to right, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
   }
   .section-label{
     font-family:'JetBrains Mono', monospace;
@@ -375,122 +418,34 @@
     padding:5px 11px;
   }
 
-  /* game showcase */
-  #game{ padding-bottom:44px; }
-  .game-card{
-    display:flex;
-    flex-direction:column;
+  /* services */
+  .services-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .service-card{
     border:1px solid var(--rule);
     background:var(--panel);
-    border-radius:16px;
-    overflow:hidden;
-    transition:border-color .2s ease, background .2s ease, transform .2s ease;
+    border-radius:12px;
+    padding:18px;
+    transition:border-color .15s ease, background .15s ease, transform .15s ease;
   }
-  .game-card:hover{
-    border-color:#3A3A3A;
+  .service-card:hover{
+    border-color:var(--ink);
     background:var(--panel-hover);
     transform:translateY(-2px);
   }
-  .game-card:hover{
-    transform:none;
-  }
-  .game-card-media{
-    position:relative;
-    width:100%;
-    aspect-ratio:16/8;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(255,255,255,.06), transparent 55%),
-      linear-gradient(135deg, #171717, #050505);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-bottom:1px solid var(--rule);
-    overflow:hidden;
-    transition:aspect-ratio .2s ease;
-  }
-  .game-card-media.is-playing{
-    aspect-ratio:4/3;
-  }
-  .game-card-media iframe{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    border:0;
-    display:block;
-    background:#000;
-  }
-  .game-card-badge{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:34px;
-    letter-spacing:0.04em;
-    color:var(--ink);
-  }
-  .game-play-overlay-btn{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%, -50%);
-    width:56px; height:56px;
-    border-radius:50%;
-    background:var(--ink);
-    border:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    box-shadow:0 8px 20px rgba(0,0,0,.4);
-    transition:transform .15s ease;
-  }
-  .game-play-overlay-btn:hover{
-    transform:translate(-50%, -50%) scale(1.06);
-  }
-  .game-play-overlay-btn svg{
-    width:22px; height:22px;
-    fill:var(--bg);
-    margin-left:3px;
-  }
-  .game-card-body{
-    padding:20px 22px 24px;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:12px;
-  }
-  .game-card-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    width:100%;
-  }
-  .game-card-head h4{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:19px;
-    letter-spacing:-0.015em;
-  }
-  .game-card-body p{
-    font-size:14px;
-    color:var(--muted);
-    max-width:50ch;
-  }
-  button.game-play-btn{
-    border:none;
-    cursor:pointer;
-    font-family:'JetBrains Mono', monospace;
-    margin-top:4px;
-  }
-  .game-external-link{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
+  .service-card h4{
+    font-size:15px;
     letter-spacing:-0.01em;
-    color:var(--muted);
-    text-decoration:underline;
-    text-underline-offset:2px;
+    font-weight:600;
+    margin-bottom:5px;
   }
-  .game-external-link:hover{ color:var(--ink); }
+  .service-card p{
+    font-size:13px;
+    color:var(--muted);
+  }
 
   /* projects — hover-preview list */
   #projects{ position:relative; }
@@ -1015,9 +970,14 @@
   }
 
   /* ---- Responsive ---- */
+  @media (max-width:760px){
+    .page::before, .page::after{ display:none; }
+  }
   @media (max-width:640px){
     .page{ padding:0 18px 130px; }
-    .skills-grid, .testi-grid{ grid-template-columns:1fr; }
+    .banner{ margin:0 -18px; aspect-ratio:2.4 / 1; }
+    section::before{ left:-18px; right:-18px; }
+    .skills-grid, .services-grid, .testi-grid{ grid-template-columns:1fr; }
     .work-preview{ display:none; }
     .midnight-wrap{ justify-content:center; }
     .spotify-card{ max-width:280px; }
@@ -1026,16 +986,23 @@
 </head>
 <body>
 
+
 <main class="page">
 
-  <section class="hero-profile" id="top" style="border-top:none;">
+  <div class="banner" id="top">
+    <video autoplay muted loop playsinline preload="auto" poster="Images/misc/banner-poster.jpg" aria-hidden="true">
+      <source src="video/banner.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <section class="hero-profile">
     <div class="avatar-wrap">
       <div class="avatar-lg"><img src="Images/profile.png" alt="Anirudra Singh"></div>
       <span class="status-dot"></span>
     </div>
     <h1>Anirudra Singh<svg class="verified-badge" viewBox="0 0 24 24" fill="#1D9BF0" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 14.4 4.1 17.5 3.5 18.5 6.5 21.5 7.5 20.9 10.6 23 13 20.9 15.4 21.5 18.5 18.5 19.5 17.5 22.5 14.4 21.9 12 24 9.6 21.9 6.5 22.5 5.5 19.5 2.5 18.5 3.1 15.4 1 13 3.1 10.6 2.5 7.5 5.5 6.5 6.5 3.5 9.6 4.1Z"/><path d="M8.5 12.3 10.8 14.6 15.5 9.4" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <p class="role">UI/UX Designer · 📍 Kanpur, Uttar Pradesh</p>
-    <p class="tagline">For me, design is storytelling - each element plays a role in guiding users through an experience that feels intuitive and engaging.</p>
+    <p class="tagline">For me, design is storytelling — each element plays a role in guiding users through an experience that feels intuitive and engaging.</p>
 
     <div class="social-icons">
       <a class="social-btn" href="mailto:dumbdesignr@gmail.com" aria-label="Email">
@@ -1067,9 +1034,9 @@
 
   <section id="about" class="about">
     <p class="section-label">// about</p>
-    <h3 class="title">Hello - I'm Anirudra</h3>
+    <h3 class="title">Hello — I'm Anirudra</h3>
     <p>A Multidisciplinary Designer focused on crafting clean, functional, and visually engaging digital experiences. I blend UI/UX, visual design, and creative thinking to build work that feels both intuitive and impactful. Driven by minimal aesthetics, structured design systems, and attention to detail, I aim to create experiences that connect simplicity with purpose.</p>
-    <p>Outside of work, you'll find me playing badminton, cricket, and tennis. I love staying active, exploring new places, and finding inspiration through everyday experiences - along with studying typography and observing how small details shape meaningful ones.</p>
+    <p>Outside of work, you'll find me playing badminton, cricket, and tennis. I love staying active, exploring new places, and finding inspiration through everyday experiences — along with studying typography and observing how small details shape meaningful ones.</p>
   </section>
 
   <section id="techstack">
@@ -1084,24 +1051,25 @@
     </div>
   </section>
 
-  <section id="game">
-    <p class="section-label">// fun project</p>
-    <h3 class="title">I built a game with AI</h3>
-    <div class="game-card" id="gameCard">
-      <div class="game-card-media" id="gameCardMedia">
-        <span class="game-card-badge">JANKEN</span>
-        <button class="game-play-overlay-btn" id="gamePlayOverlayBtn" type="button" aria-label="Play Janken">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
+  <section id="services">
+    <p class="section-label">// services</p>
+    <h3 class="title">What I can help with</h3>
+    <div class="services-grid">
+      <div class="service-card">
+        <h4>UI/UX Design</h4>
+        <p>End-to-end product design — research, flows, wireframes, and polished interfaces.</p>
       </div>
-      <div class="game-card-body">
-        <div class="game-card-head">
-          <h4>Janken</h4>
-          <span class="work-tag">Game</span>
-        </div>
-        <p>A rock-paper-scissors game built with Grok AI, playable right here.</p>
-        <button class="btn btn-primary game-play-btn" id="gamePlayBtn" type="button">▶ Play the game</button>
-        <a class="game-external-link" href="https://janken-game-gules.vercel.app/" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <div class="service-card">
+        <h4>Brand Identity</h4>
+        <p>Logos, color systems, and visual identity for brands that need to stand out.</p>
+      </div>
+      <div class="service-card">
+        <h4>Poster & Graphic Design</h4>
+        <p>Campaign visuals, standees, and print-ready graphic design work.</p>
+      </div>
+      <div class="service-card">
+        <h4>Prototyping</h4>
+        <p>Interactive prototypes to test and validate ideas before they're built.</p>
       </div>
     </div>
   </section>
@@ -1182,7 +1150,7 @@
             </div>
           </div>
         </div>
-        <p class="spotify-desc">The playlist on loop while I design - drag the progress bar, skip a track, see what's playing.</p>
+        <p class="spotify-desc">The playlist on loop while I design — drag the progress bar, skip a track, see what's playing.</p>
         <div class="spotify-divider"></div>
 
         <div class="spotify-art">
@@ -1269,7 +1237,7 @@
           <div class="testi-avatar"><img src="Images/misc/testi-avatar.jpg" alt="Jitendra Kumar"></div>
         </div>
         <figcaption>
-          <blockquote>&quot;We hired Anirudra to design a poster and standee for our construction firm, and the results were exactly what we were looking for - <span class="hl">clean, professional, and visually impactful</span>.&quot;</blockquote>
+          <blockquote>&quot;We hired Anirudra to design a poster and standee for our construction firm, and the results were exactly what we were looking for — <span class="hl">clean, professional, and visually impactful</span>.&quot;</blockquote>
           <cite>Jitendra Kumar</cite>
           <span class="role-line">Founder, Home Building Associates</span>
         </figcaption>
@@ -1283,34 +1251,9 @@
     <a class="btn btn-primary" href="mailto:dumbdesignr@gmail.com">✉ dumbdesignr@gmail.com</a>
   </section>
 
-  <footer>© 2026 Anirudra Singh - built with HTML, and a little help from Claude.</footer>
+  <footer>© 2026 Anirudra Singh — built with HTML, and a little help from Claude.</footer>
 
 </main>
-
-<script>
-  (function(){
-    var media = document.getElementById('gameCardMedia');
-    if(!media) return;
-    var GAME_URL = 'https://janken-game-gules.vercel.app/';
-    var overlayBtn = document.getElementById('gamePlayOverlayBtn');
-    var playBtn = document.getElementById('gamePlayBtn');
-
-    function loadGame(){
-      if(media.querySelector('iframe')) return;
-      media.classList.add('is-playing');
-      var iframe = document.createElement('iframe');
-      iframe.src = GAME_URL;
-      iframe.title = 'Janken game';
-      iframe.setAttribute('allow', 'autoplay; fullscreen');
-      iframe.loading = 'lazy';
-      media.innerHTML = '';
-      media.appendChild(iframe);
-    }
-
-    if(overlayBtn) overlayBtn.addEventListener('click', loadGame);
-    if(playBtn) playBtn.addEventListener('click', loadGame);
-  })();
-</script>
 
 <script>
   (function(){
@@ -1610,9 +1553,9 @@
       <span class="dock-label">About</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
     </a>
-    <a class="dock-item" href="#game" data-index="2">
-      <span class="dock-label">Game</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.5" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+    <a class="dock-item" href="#services" data-index="2">
+      <span class="dock-label">Services</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
     </a>
     <a class="dock-item" href="#projects" data-index="3">
       <span class="dock-label">Work</span>
@@ -1688,6 +1631,23 @@
     }
     window.addEventListener('scroll', markActive, { passive:true });
     markActive();
+  })();
+</script>
+
+
+
+<script>
+  (function(){
+    var v = document.querySelector('.banner video');
+    if(!v) return;
+    v.muted = true;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      v.removeAttribute('autoplay');
+      v.pause();
+      return;
+    }
+    var p = v.play();
+    if(p && p.catch){ p.catch(function(){ /* autoplay blocked: poster stays visible */ }); }
   })();
 </script>
 
