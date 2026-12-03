@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 <title>Anirudra Singh — UI/UX & Multidisciplinary Designer</title>
 <link rel="icon" type="image/png" sizes="32x32" href="Images/misc/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="Images/misc/favicon-180.png">
@@ -20,6 +21,38 @@
     --accent:#FFFFFF;
     --accent-soft:#171717;
     --rule:#262626;
+    --rule-strong:#3A3A3A;
+    --dash:rgba(255,255,255,.22);
+    --dock-bg:rgba(13,13,13,.75);
+    --dock-shadow:rgba(0,0,0,.5); --shadow-lg:rgba(0,0,0,.55);
+    --desc-hover:#C7C7C7;
+    --avatar-a:#2A2A2A;
+    --avatar-b:#0A0A0A;
+    --glow:rgba(255,255,255,.06);
+    --game-a:#171717;
+    --game-b:#050505;
+    color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#FFFFFF;
+    --panel:#F6F6F6;
+    --panel-hover:#EEEEEE;
+    --ink:#0A0A0A;
+    --muted:#5E5E5E;
+    --accent:#0A0A0A;
+    --accent-soft:#EFEFEF;
+    --rule:#E4E4E4;
+    --rule-strong:#C9C9C9;
+    --dash:rgba(0,0,0,.28);
+    --dock-bg:rgba(255,255,255,.8);
+    --dock-shadow:rgba(0,0,0,.14); --shadow-lg:rgba(0,0,0,.16);
+    --desc-hover:#2B2B2B;
+    --avatar-a:#E6E6E6;
+    --avatar-b:#CFCFCF;
+    --glow:rgba(0,0,0,.04);
+    --game-a:#F2F2F2;
+    --game-b:#E4E4E4;
+    color-scheme:light;
   }
 
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -54,7 +87,7 @@
     top:0; bottom:0;
     width:1px;
     pointer-events:none;
-    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+    background-image:repeating-linear-gradient(to bottom, var(--dash) 0 4px, transparent 4px 9px);
   }
   .page::before{ left:0; }
   .page::after{ right:0; }
@@ -89,12 +122,12 @@
     gap:14px;
     height:60px;
     padding:0 16px;
-    background:rgba(13,13,13,.75);
+    background:var(--dock-bg);
     backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);
     border:1px solid var(--rule);
     border-radius:20px;
-    box-shadow:0 12px 36px rgba(0,0,0,.5);
+    box-shadow:0 12px 36px var(--dock-shadow);
   }
   .dock-item{
     position:relative;
@@ -115,7 +148,7 @@
   .dock-item:hover,
   .dock-item.is-active{
     color:var(--ink);
-    border-color:#3A3A3A;
+    border-color:var(--rule-strong);
   }
   .dock-item svg{
     width:46%;
@@ -150,6 +183,17 @@
     .dock-label{ display:none; }
   }
 
+  /* theme toggle (lives in the dock) */
+  button.dock-item{ cursor:pointer; font:inherit; padding:0; }
+  .theme-toggle .icon-moon{ display:none; }
+  html[data-theme="light"] .theme-toggle .icon-sun{ display:none; }
+  html[data-theme="light"] .theme-toggle .icon-moon{ display:block; }
+  .theme-toggle.is-spinning svg{ animation:theme-spin .45s ease; }
+  @keyframes theme-spin{
+    from{ transform:rotate(-110deg) scale(.55); opacity:0; }
+    to{ transform:none; opacity:1; }
+  }
+
   /* ---- Hero profile (no card, on background) ---- */
   .hero-profile{
     padding:28px 0 52px;
@@ -169,7 +213,7 @@
     border-radius:18px;
     overflow:hidden;
     border:1px solid var(--rule);
-    background:linear-gradient(135deg, #2A2A2A, #0A0A0A);
+    background:linear-gradient(135deg, var(--avatar-a), var(--avatar-b));
   }
   .avatar-lg img{
     width:100%; height:100%;
@@ -183,7 +227,7 @@
     width:22px; height:22px;
     border-radius:50%;
     background:#2ED958;
-    border:4px solid #000000;
+    border:4px solid var(--bg);
     box-shadow:0 0 10px rgba(46,217,88,.55);
   }
   .verified-badge{
@@ -206,6 +250,35 @@
     letter-spacing:-0.01em;
     color:var(--muted);
     margin-bottom:18px;
+  }
+  /* animated text slider (vanilla version of AnimatedTextSlider) */
+  .text-slider{
+    display:inline-grid;
+    overflow:hidden;
+    vertical-align:top;
+    height:1.6em;
+  }
+  .text-slider-item{
+    grid-area:1 / 1;
+    white-space:nowrap;
+    opacity:0;
+    transform:translateY(70%);
+    filter:blur(3px);
+    transition:opacity .45s ease, transform .45s ease, filter .45s ease;
+  }
+  .text-slider-item.is-active{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+  .text-slider-item.is-leaving{
+    opacity:0;
+    transform:translateY(-70%);
+    filter:blur(3px);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .text-slider-item,
+    .text-slider-item.is-leaving{ transform:none; filter:none; }
   }
   .hero-profile .tagline{
     font-size:14.5px;
@@ -234,7 +307,7 @@
   .social-btn:hover{
     background:var(--panel-hover);
     color:var(--ink);
-    border-color:#3A3A3A;
+    border-color:var(--rule-strong);
   }
   .social-btn svg{ width:16px; height:16px; }
   .social-tip{
@@ -246,7 +319,7 @@
     font-family:'JetBrains Mono', monospace;
     font-size:11px;
     color:var(--ink);
-    background:#151515;
+    background:var(--panel-hover);
     border:1px solid var(--rule);
     border-radius:6px;
     padding:4px 9px;
@@ -310,7 +383,7 @@
     top:0; left:-24px; right:-24px;
     height:1px;
     pointer-events:none;
-    background-image:repeating-linear-gradient(to right, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+    background-image:repeating-linear-gradient(to right, var(--dash) 0 4px, transparent 4px 9px);
   }
   .section-label{
     font-family:'JetBrains Mono', monospace;
@@ -371,7 +444,7 @@
     transition:border-color .2s ease, transform .2s ease;
   }
   .marquee-item:hover{
-    border-color:#3A3A3A;
+    border-color:var(--rule-strong);
     transform:translateY(-2px);
   }
   .marquee-icon{
@@ -430,7 +503,7 @@
     transition:border-color .2s ease, background .2s ease;
   }
   .game-card:hover{
-    border-color:#3A3A3A;
+    border-color:var(--rule-strong);
     background:var(--panel-hover);
   }
   .game-card-media{
@@ -438,8 +511,8 @@
     width:100%;
     aspect-ratio:16/8;
     background:
-      radial-gradient(circle at 30% 20%, rgba(255,255,255,.06), transparent 55%),
-      linear-gradient(135deg, #171717, #050505);
+      radial-gradient(circle at 30% 20%, var(--glow), transparent 55%),
+      linear-gradient(135deg, var(--game-a), var(--game-b));
     display:flex;
     align-items:center;
     justify-content:center;
@@ -603,7 +676,7 @@
     margin-top:5px;
     transition:color .25s ease;
   }
-  .work-item:hover .work-desc{ color:#C7C7C7; }
+  .work-item:hover .work-desc{ color:var(--desc-hover); }
   .work-preview{
     pointer-events:none;
     position:fixed;
@@ -614,7 +687,7 @@
     overflow:hidden;
     z-index:50;
     opacity:0;
-    box-shadow:0 20px 50px rgba(0,0,0,.6);
+    box-shadow:0 20px 50px var(--shadow-lg);
     border:1px solid var(--rule);
     transition:opacity .25s ease;
   }
@@ -669,7 +742,7 @@
     border-radius:14px;
     overflow:hidden;
     border:1px solid var(--rule);
-    box-shadow:0 18px 40px rgba(0,0,0,.5);
+    box-shadow:0 18px 40px var(--shadow-lg);
     cursor:grab;
     will-change:transform, opacity;
     background:var(--panel);
@@ -704,7 +777,7 @@
     transition:border-color .3s ease, background .3s ease;
   }
   .spotify-card:hover{
-    border-color:#3A3A3A;
+    border-color:var(--rule-strong);
     background:var(--panel-hover);
   }
 
@@ -749,7 +822,7 @@
     aspect-ratio:1/1;
     border-radius:12px;
     overflow:hidden;
-    background:#0a0a0a;
+    background:var(--panel);
   }
   .spotify-art img{
     width:100%; height:100%;
@@ -904,14 +977,14 @@
   .spotify-play{
     width:32px; height:32px;
     border-radius:50%;
-    background:#fff;
+    background:var(--ink);
     border:none;
     display:flex;
     align-items:center;
     justify-content:center;
     cursor:pointer;
   }
-  .spotify-play svg{ width:15px; height:15px; fill:#000; }
+  .spotify-play svg{ width:15px; height:15px; fill:var(--bg); }
 
   .spotify-volume{
     display:flex;
@@ -1085,7 +1158,7 @@
       <span class="status-dot"></span>
     </div>
     <h1>Anirudra Singh<svg class="verified-badge" viewBox="0 0 24 24" fill="#1D9BF0" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 14.4 4.1 17.5 3.5 18.5 6.5 21.5 7.5 20.9 10.6 23 13 20.9 15.4 21.5 18.5 18.5 19.5 17.5 22.5 14.4 21.9 12 24 9.6 21.9 6.5 22.5 5.5 19.5 2.5 18.5 3.1 15.4 1 13 3.1 10.6 2.5 7.5 5.5 6.5 6.5 3.5 9.6 4.1Z"/><path d="M8.5 12.3 10.8 14.6 15.5 9.4" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
-    <p class="role">UI/UX Designer · 📍 Kanpur, Uttar Pradesh</p>
+    <p class="role"><span class="text-slider" id="roleSlider" aria-live="off"><span class="text-slider-item is-active">UIUX DESIGNER</span></span></p>
     <p class="tagline">For me, design is storytelling — each element plays a role in guiding users through an experience that feels intuitive and engaging.</p>
 
     <div class="social-icons">
@@ -1681,6 +1754,11 @@
       <span class="dock-label">Contact</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 6 9-6"/></svg>
     </a>
+    <button class="dock-item theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+      <span class="dock-label" id="themeLabel">Light mode</span>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.8 6.8 0 0 0 10 10Z"/><path d="M19 2v4M17 4h4"/></svg>
+    </button>
   </nav>
 </div>
 
@@ -1724,7 +1802,7 @@
       applyMagnify(null);
     });
 
-    var sections = Array.prototype.map.call(items, function(item){
+    var sections = Array.prototype.filter.call(items, function(item){ return item.getAttribute('href'); }).map(function(item){
       var id = item.getAttribute('href').slice(1);
       return { item: item, el: document.getElementById(id) };
     }).filter(function(s){ return s.el; });
@@ -1756,6 +1834,129 @@
     }
     var p = v.play();
     if(p && p.catch){ p.catch(function(){ /* autoplay blocked: poster stays visible */ }); }
+  })();
+</script>
+
+<script>
+  (function(){
+    var slider = document.getElementById('roleSlider');
+    if(!slider) return;
+
+    var texts = [
+      'UIUX DESIGNER',
+      '21 • KANPUR',
+      'Building cool stuff'
+    ];
+    var interval = 1500;
+
+    slider.innerHTML = '';
+    var items = texts.map(function(t, i){
+      var el = document.createElement('span');
+      el.className = 'text-slider-item' + (i === 0 ? ' is-active' : '');
+      el.textContent = t;
+      slider.appendChild(el);
+      return el;
+    });
+
+    var index = 0;
+    setInterval(function(){
+      var prev = items[index];
+      index = (index + 1) % items.length;
+      var next = items[index];
+
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+
+      // reset the incoming item below, then slide it in
+      next.classList.remove('is-leaving');
+      void next.offsetWidth;
+      next.classList.add('is-active');
+
+      // once the exit finishes, park the old item back below for its next turn
+      setTimeout(function(){ prev.classList.remove('is-leaving'); }, 500);
+    }, interval);
+  })();
+</script>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    if(!btn) return;
+
+    function current(){ return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+
+    function sync(){
+      var isLight = current() === 'light';
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      if(label) label.textContent = isLight ? 'Dark mode' : 'Light mode';
+    }
+
+    // Camera shutter click, synthesised with the Web Audio API (no audio file needed).
+    var audioCtx = null;
+    function playShutter(){
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        if(!audioCtx) audioCtx = new AC();
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+
+        var rate = audioCtx.sampleRate;
+        var len = Math.floor(rate * 0.06);
+        var buf = audioCtx.createBuffer(1, len, rate);
+        var data = buf.getChannelData(0);
+        for(var i = 0; i < len; i++){
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        }
+
+        var master = audioCtx.createGain();
+        master.gain.value = 0.55;
+        master.connect(audioCtx.destination);
+
+        function click(at, freq, level){
+          var src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = freq;
+          bp.Q.value = 0.9;
+          var g = audioCtx.createGain();
+          g.gain.setValueAtTime(level, at);
+          g.gain.exponentialRampToValueAtTime(0.001, at + 0.06);
+          src.connect(bp); bp.connect(g); g.connect(master);
+          src.start(at);
+
+          var osc = audioCtx.createOscillator();
+          var og = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190, at);
+          osc.frequency.exponentialRampToValueAtTime(60, at + 0.05);
+          og.gain.setValueAtTime(level * 0.6, at);
+          og.gain.exponentialRampToValueAtTime(0.001, at + 0.07);
+          osc.connect(og); og.connect(master);
+          osc.start(at); osc.stop(at + 0.08);
+        }
+
+        var t = audioCtx.currentTime;
+        click(t, 2800, 1.0);        // shutter opens
+        click(t + 0.09, 1800, 0.75); // shutter closes
+      }catch(e){}
+    }
+
+    btn.addEventListener('click', function(){
+      var next = current() === 'light' ? 'dark' : 'light';
+      if(next === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      try{ localStorage.setItem('theme', next); }catch(e){}
+      sync();
+      playShutter();
+      btn.classList.remove('is-spinning');
+      void btn.offsetWidth;
+      btn.classList.add('is-spinning');
+    });
+
+    sync();
   })();
 </script>
 
