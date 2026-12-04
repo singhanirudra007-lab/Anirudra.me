@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pockit - Digital Savings App | Anirudra Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#0D0D0D;
+    --panel-hover:#151515;
+    --ink:#FFFFFF;
+    --muted:#9A9A9A;
+    --rule:#262626;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .page{
+    max-width:720px;
+    margin:0 auto;
+    padding:36px 24px 100px;
+  }
+
+  /* ---- Back ---- */
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:40px;
+  }
+  .back-link:hover{ color:var(--ink); }
+  .back-link svg{ width:14px; height:14px; }
+
+  /* ---- Header ---- */
+  .case-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  h1.case-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px, 5vw, 40px);
+    line-height:1.15;
+    letter-spacing:-0.02em;
+    margin-bottom:12px;
+  }
+  .case-sub{
+    font-size:15px;
+    color:var(--muted);
+    max-width:56ch;
+    margin-bottom:24px;
+  }
+  .case-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ink);
+    color:var(--bg);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:500;
+    padding:12px 20px;
+    border-radius:999px;
+    margin-bottom:32px;
+  }
+  .case-cta:hover{ background:#D8D8D8; }
+
+  /* ---- Section image blocks (Challenge/Process/Outcome visuals) ---- */
+  .section-visual{
+    width:100%;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:220px;
+  }
+  .section-visual img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .section-visual .ph-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:center;
+    padding:0 20px;
+  }
+
+  /* ---- Meta row ---- */
+  .meta-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    padding:20px 0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    margin-bottom:36px;
+  }
+  .meta-row div .k{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  .meta-row div .v{
+    font-size:13.5px;
+    font-weight:600;
+  }
+
+  /* ---- Cover ---- */
+  .cover{
+    width:100%;
+    aspect-ratio:16/10;
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    margin-bottom:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cover .ph-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+
+  /* ---- Sections ---- */
+  section{ margin-bottom:56px; }
+  .section-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  section h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    margin-bottom:14px;
+  }
+  section p{
+    font-size:15px;
+    color:var(--muted);
+    max-width:62ch;
+  }
+  section p + p{ margin-top:12px; }
+
+  /* ---- Typography specimens ---- */
+  .type-specimen{
+    border:1px solid var(--rule);
+    border-radius:12px;
+    padding:26px 24px;
+    margin-top:20px;
+  }
+  .type-specimen + .type-specimen{ margin-top:14px; }
+  .type-specimen .t-name{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+  .type-specimen .t-alpha{
+    font-size:22px;
+    line-height:1.4;
+    word-break:break-word;
+    margin-bottom:16px;
+  }
+  .type-specimen.logotype .t-alpha{
+    font-family:'Archivo Black', sans-serif;
+    letter-spacing:0.01em;
+  }
+  .type-specimen.body-font .t-alpha{
+    font-family:'Poppins', sans-serif;
+    font-weight:500;
+  }
+  .type-specimen .t-desc{
+    font-size:13px;
+    color:var(--muted);
+    max-width:56ch;
+  }
+
+  /* ---- Color palette ---- */
+  .palette{
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--rule);
+    border-radius:12px;
+    overflow:hidden;
+    margin-top:20px;
+  }
+  .swatch{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 24px;
+    min-height:76px;
+  }
+  .swatch .labels{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+  }
+  .swatch .labels div{ opacity:.85; }
+  .swatch .labels div + div{ margin-top:3px; }
+
+  /* ---- Mockups (stacked one-by-one) ---- */
+  .mockup{
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .mockup img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mockup .ph-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:center;
+    padding:0 20px;
+  }
+
+  /* ---- more-projects list with cursor-following hover preview ---- */
+  .work-list{ position:relative; }
+  .work-item{ display:block; position:relative; }
+  .work-row{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    padding:20px 16px;
+    margin:0 -16px;
+    border-top:1px solid var(--rule);
+    transition:background .25s ease;
+  }
+  .work-list .work-item:last-child .work-row{
+    border-bottom:1px solid var(--rule);
+  }
+  .work-item:hover .work-row{ background:var(--panel); }
+  .work-main{ flex:1; min-width:0; }
+  .work-title-row{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .work-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:-0.015em;
+    position:relative;
+    display:inline-block;
+  }
+  .work-title::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0;
+    height:1px;
+    background:var(--ink);
+    transition:width .3s ease;
+  }
+  .work-item:hover .work-title::after{ width:100%; }
+  .work-arrow{
+    width:14px; height:14px;
+    color:var(--muted);
+    opacity:0;
+    transform:translate(-6px, 6px);
+    transition:opacity .25s ease, transform .25s ease;
+    flex-shrink:0;
+  }
+  .work-item:hover .work-arrow{
+    opacity:1;
+    transform:translate(0,0);
+  }
+  .work-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:-0.01em;
+    color:var(--muted);
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .work-item:hover .work-tag{ color:var(--ink); }
+
+  .work-preview{
+    pointer-events:none;
+    position:fixed;
+    top:0; left:0;
+    width:260px;
+    height:170px;
+    border-radius:12px;
+    overflow:hidden;
+    z-index:50;
+    opacity:0;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
+    border:1px solid var(--rule);
+    transition:opacity .25s ease;
+  }
+  .work-preview.is-visible{ opacity:1; }
+  .work-preview-layer{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--panel);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15px;
+    letter-spacing:-0.01em;
+    color:var(--muted);
+    opacity:0;
+    filter:blur(8px);
+    transform:scale(1.06);
+    transition:opacity .4s ease, filter .4s ease, transform .4s ease;
+  }
+  .work-preview-layer.active{
+    opacity:1;
+    filter:blur(0);
+    transform:scale(1);
+  }
+  @media (max-width:640px){
+    .work-preview{ display:none; }
+  }
+
+  /* ---- Case study content blocks ---- */
+  .sub-h{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; margin:32px 0 10px; letter-spacing:-0.01em; }
+  .sub-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:28px 0 10px; }
+  .pts{ list-style:none; margin:0 0 4px; }
+  .pts li{ position:relative; padding:9px 0 9px 22px; border-bottom:1px solid var(--rule); font-size:14.5px; color:var(--muted); }
+  .pts li:last-child{ border-bottom:0; }
+  .pts li::before{ content:"\2192"; position:absolute; left:0; top:9px; color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .quote{ border-left:2px solid var(--ink); padding:4px 0 4px 16px; margin:20px 0; font-size:15.5px; color:var(--ink); }
+  .bars{ margin:6px 0 4px; }
+  .bar{ margin-bottom:14px; }
+  .bar-top{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; margin-bottom:6px; }
+  .bar-top span:last-child{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); white-space:nowrap; }
+  .bar-track{ height:6px; border-radius:99px; background:var(--panel-hover); overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--ink); border-radius:99px; }
+  .cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:8px 0; }
+  .card{ background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:16px 18px; }
+  .card h4{ font-size:14px; font-weight:600; margin-bottom:4px; }
+  .card p{ font-size:13.5px; color:var(--muted); margin:0; }
+  .flow{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .flow span{ font-family:'JetBrains Mono',monospace; font-size:12px; padding:7px 12px; border:1px solid var(--rule); border-radius:999px; background:var(--panel); }
+  .map{ display:grid; grid-template-columns:1fr; border:1px solid var(--rule); border-radius:12px; overflow:hidden; margin:8px 0; }
+  .map div{ display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:12px 16px; border-bottom:1px solid var(--rule); font-size:13.5px; }
+  .map div:last-child{ border-bottom:0; }
+  .map div span:first-child{ color:var(--muted); }
+  .map div.hd{ background:var(--panel); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+  .swatches{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .sw{ display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); padding:6px 10px; border:1px solid var(--rule); border-radius:999px; }
+  .sw i{ width:14px; height:14px; border-radius:50%; border:1px solid #333; display:inline-block; }
+  .section-visual.short{ min-height:150px; }
+  @media (max-width:560px){ .cards{ grid-template-columns:1fr; } .map div{ grid-template-columns:1fr; gap:2px; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a href="index.html#projects" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back
+  </a>
+
+  <p class="case-eyebrow">// case study</p>
+  <h1 class="case-title">Pockit - Digital Savings App</h1>
+  <p class="case-sub">Small steps. Bigger goals. A goal-based digital savings application designed to help young adults build better saving habits through flexible contributions, personalised goals, and visual progress tracking.</p>
+  <div style="margin-bottom:32px;"></div>
+
+  <div class="meta-row">
+    <div><div class="k">Role</div><div class="v">UI/UX Designer</div></div>
+    <div><div class="k">Project</div><div class="v">Minor Design Project</div></div>
+    <div><div class="k">Platform</div><div class="v">Mobile App</div></div>
+    <div><div class="k">Audience</div><div class="v">Young Adults</div></div>
+  </div>
+
+  <!-- COVER IMAGE - replace with the Pockit cover image, e.g. <img src="Images/pockit/cover.jpg" alt="Pockit cover"> -->
+  <div class="cover" id="coverSlot">
+    <span class="ph-label">cover image - waiting for upload</span>
+  </div>
+
+  <section>
+    <p class="section-label">// 01</p>
+    <h2>Problem Identification</h2>
+    <p>Saving money is an important part of managing personal finances, but a regular habit is hard to keep for young adults who depend on allowances, scholarships, salaries, or other limited income. Daily expenses, unexpected needs, and changing priorities keep interrupting their plans.</p>
+
+    <div class="sub-label">Key problem areas</div>
+    <ul class="pts"><li>Difficulty maintaining a consistent saving habit</li><li>Unexpected expenses interrupting saving plans</li><li>Uncertainty about how much money to save</li><li>Lack of progress tracking</li><li>Difficulty staying motivated</li></ul>
+
+    <div class="sub-label">Problem statement</div>
+    <div class="quote">Young adults, particularly students and early earners, need a simple and flexible way to save money, because traditional saving habits are difficult to maintain when their financial situations and priorities change.</div>
+
+    <div class="section-visual" id="problemVisual">
+      <span class="ph-label">research, journey map &amp; personas - waiting for upload</span>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">// 02</p>
+    <h2>Solution</h2>
+    <p>Pockit is a goal-based digital savings application that helps users save money for personal goals such as travelling, purchasing gadgets, education, and future needs. Users create savings goals, select contribution plans, add money, and track their progress through a simple and engaging interface, making saving more flexible and manageable.</p>
+
+    <div class="sub-label">Design opportunity</div>
+    <div class="quote">Create a goal-based digital savings experience that helps users plan manageable contributions, monitor progress, and adapt their saving habits according to their financial situation.</div>
+
+    <h3 class="sub-h">Design system</h3>
+    <p>A mobile-first, dark-theme system of core foundations and a reusable component library, so the whole saving experience feels consistent from onboarding to rewards.</p>
+
+    <div class="sub-label">Colors</div>
+    <div class="swatches">
+      <span class="sw"><i style="background:#2559F0"></i>#2559F0 Primary</span>
+      <span class="sw"><i style="background:#3B72FF"></i>#3B72FF Accent</span>
+      <span class="sw"><i style="background:#050816"></i>#050816 Midnight</span>
+      <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF Primary text</span>
+      <span class="sw"><i style="background:#A9B5D6"></i>#A9B5D6 Secondary text</span>
+      <span class="sw"><i style="background:#4ADE80"></i>#4ADE80 Positive</span>
+      <span class="sw"><i style="background:#FB7185"></i>#FB7185 Error</span>
+    </div>
+    <p>Primary text is white on dark product surfaces, and glass surfaces use white at 7-9% opacity.</p>
+
+    <div class="sub-label">Typography</div>
+    <p>Manrope, with 27 saved styles in Regular, SemiBold and Bold.</p>
+    <ul class="pts">
+      <li>Display / amounts: 36-60 px, Bold</li>
+      <li>Headings / titles: 20-28 px, Bold / SemiBold</li>
+      <li>Body / inputs: 15-18 px, task and reading copy</li>
+      <li>Labels / captions: 12-14 px, supporting detail</li>
+    </ul>
+
+    <div class="sub-label">Layout and shape</div>
+    <ul class="pts">
+      <li>390 px mobile canvas with 22 px side gutters and 346 px content width</li>
+      <li>Spacing scale: 4, 8, 12, 16, 22, 24, 32</li>
+      <li>Corner radius: 14 icons and OTP, 18 fields, 22 cards, 27 buttons, 34 bottom navigation</li>
+      <li>44 px minimum touch target, 54 px buttons, 71 px fields</li>
+    </ul>
+
+    <div class="sub-label">Components</div>
+    <div class="cards">
+      <div class="card"><h4>Controls</h4><p>Buttons, icon buttons, fields and segmented choices.</p></div>
+      <div class="card"><h4>Verification</h4><p>OTP, PIN, keypad, radio, switches and selection rows.</p></div>
+      <div class="card"><h4>Navigation</h4><p>Headers, tabs, pagination and quick actions.</p></div>
+      <div class="card"><h4>Savings</h4><p>Goal cards, progress, streaks, balances and plan summaries.</p></div>
+      <div class="card"><h4>Activity and account</h4><p>Transactions, deposit and withdrawal summaries, settings rows.</p></div>
+      <div class="card"><h4>Rewards</h4><p>Ready and locked rewards, vouchers, redemption and success states.</p></div>
+    </div>
+    <p>Reusable vector icons (16-26 px source sizes) cover home, target, laptop, shield, calendar, gift, user, card, phone, bank, clock, add, back, bell, search and spark.</p>
+  </section>
+
+  <section>
+    <p class="section-label">// 03</p>
+    <h2>How the designed app solves that problem</h2>
+    <h3 class="sub-h">Missed a contribution? No pressure.</h3>
+    <p>Because users stop saving when life gets in the way, Pockit lets them skip a week, save a little less, or change their plan, without losing existing progress. A skipped week simply reads "Skipped, no problem."</p>
+    <div class="section-visual short" id="missedVisual">
+      <span class="ph-label">missed contribution screen - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Onboarding</h3>
+    <p>Three intro screens explain goals, flexible plans, and the no-pressure promise. Setup then asks for just two details, a verification code, and a PIN.</p>
+    <div class="section-visual short" id="onboardVisual">
+      <span class="ph-label">onboarding screens - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Home dashboard</h3>
+    <p>Home puts the most important information first: total saved with the month&rsquo;s change, active goals with individual progress, and quick actions to add money, create a goal, withdraw, or view rewards.</p>
+    <div class="section-visual short" id="homeVisual">
+      <span class="ph-label">home screen - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Goal creation</h3>
+    <p>Users turn a personal goal into a plan in a single screen: goal name, target amount, optional date, and a weekly, monthly, or flexible plan with a suggested amount. A gentle guardrail reminds them to only save what is left after essentials.</p>
+    <div class="section-visual short" id="goalVisual">
+      <span class="ph-label">goal creation screen - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Goal details and tracking</h3>
+    <p>A progress ring and percentage show how far users have come and how much remains, alongside the weekly streak, plan status ("On track"), recent deposits, and Add money / Adjust plan actions.</p>
+    <div class="section-visual short" id="detailVisual">
+      <span class="ph-label">goal details screens - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Add money and withdrawal</h3>
+    <p>Adding money takes four short steps: choose a goal, enter the amount, choose how to pay, and see the updated progress. Withdrawals keep users in control: the review screen shows the destination, arrival time, and what stays in the goal, and the goal remains open.</p>
+    <div class="section-visual short" id="moneyVisual">
+      <span class="ph-label">add money &amp; withdrawal screens - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Rewards and motivation</h3>
+    <p>Weekly streaks, milestone celebrations, and goal-linked vouchers add positive reinforcement without pressuring users to save beyond their means: "Your rewards wait for you, no rush."</p>
+    <div class="section-visual short" id="rewardsVisual">
+      <span class="ph-label">rewards screens - waiting for upload</span>
+    </div>
+
+    <h3 class="sub-h">Activity and account</h3>
+    <p>A history screen records every transaction with filters for All, Added, and Withdrawn. The account section holds profile details, linked bank and UPI accounts, reminders, security and PIN, and support in one place.</p>
+    <div class="section-visual short" id="activityVisual">
+      <span class="ph-label">activity &amp; account screens - waiting for upload</span>
+    </div>
+
+  </section>
+
+  <section style="text-align:center; border-top:1px solid var(--rule); padding-top:48px;">
+    <p class="section-label" style="justify-content:center;">// thank you</p>
+    <h2 style="font-size:26px;">Thanks for reading.</h2>
+    <p style="margin:0 auto;">If this approach to thoughtful, user-centred product design resonates with what you're building, I'd love to hear about it.</p>
+    <a href="mailto:dumbdesignr@gmail.com" class="mono" style="display:inline-block; margin-top:22px; padding:12px 24px; border:1px solid var(--rule); border-radius:999px; font-size:13px;">✉ Get in touch</a>
+  </section>
+
+  <section style="border-top:1px solid var(--rule); padding-top:40px;">
+    <p class="section-label">// more projects</p>
+    <div class="work-list" id="moreWorkList">
+      <a class="work-item" data-index="0" href="yale.html">
+        <div class="work-row">
+          <div class="work-main">
+            <div class="work-title-row">
+              <span class="work-title">Yale School of Art</span>
+              <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </div>
+          <span class="work-tag">UI/UX</span>
+        </div>
+      </a>
+      <a class="work-item" data-index="1" href="skynn.html">
+        <div class="work-row">
+          <div class="work-main">
+            <div class="work-title-row">
+              <span class="work-title">SKYNN</span>
+              <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </div>
+          <span class="work-tag">Branding</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="work-preview" id="moreWorkPreview">
+      <div class="work-preview-layer" data-preview="0"><img src="Images/yale/cover.jpg" alt="Yale School of Art" style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="work-preview-layer" data-preview="1"><img src="Images/skynn/cover.jpg" alt="SKYNN" style="width:100%; height:100%; object-fit:cover;"></div>
+    </div>
+
+    <a href="index.html" class="mono" style="display:flex; justify-content:space-between; align-items:center; padding:18px 16px; margin:0 -16px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); font-size:14px;">
+      <span>← Back to all work</span>
+      <span></span>
+    </a>
+  </section>
+
+</div>
+
+<script>
+  (function(){
+    var list = document.getElementById('moreWorkList');
+    var preview = document.getElementById('moreWorkPreview');
+    if(!list || !preview) return;
+    var layers = preview.querySelectorAll('.work-preview-layer');
+    var items = list.querySelectorAll('.work-item');
+    var target = {x:0,y:0};
+    var current = {x:0,y:0};
+
+    function setActive(index){
+      layers.forEach(function(l){
+        l.classList.toggle('active', l.getAttribute('data-preview') === index);
+      });
+    }
+
+    items.forEach(function(item){
+      item.addEventListener('mouseenter', function(){
+        setActive(item.getAttribute('data-index'));
+        preview.classList.add('is-visible');
+      });
+      item.addEventListener('mouseleave', function(){
+        preview.classList.remove('is-visible');
+      });
+    });
+
+    list.addEventListener('mousemove', function(e){
+      target.x = e.clientX;
+      target.y = e.clientY;
+    });
+
+    function animate(){
+      current.x += (target.x - current.x) * 0.15;
+      current.y += (target.y - current.y) * 0.15;
+      preview.style.transform = 'translate3d(' + (current.x + 24) + 'px, ' + (current.y - 190) + 'px, 0)';
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  })();
+</script>
+
+</body>
+</html>
