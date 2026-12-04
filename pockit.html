@@ -145,7 +145,8 @@
     align-items:center;
     justify-content:center;
   }
-  .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cover img, .cover video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cover.video{ aspect-ratio:16/9; }
   .cover .ph-label{
     font-family:'JetBrains Mono', monospace;
     font-size:12.5px;
@@ -409,9 +410,9 @@
     <div><div class="k">Audience</div><div class="v">Young Adults</div></div>
   </div>
 
-  <!-- COVER IMAGE - replace with the Pockit cover image, e.g. <img src="Images/pockit/cover.jpg" alt="Pockit cover"> -->
-  <div class="cover" id="coverSlot">
-    <span class="ph-label">cover image - waiting for upload</span>
+  <!-- COVER VIDEO -->
+  <div class="cover video" id="coverSlot">
+    <video src="Images/pockit/intro.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Pockit intro video"></video>
   </div>
 
   <section>
