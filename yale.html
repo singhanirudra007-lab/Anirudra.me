@@ -160,7 +160,8 @@
     align-items:center;
     justify-content:center;
   }
-  .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cover img, .cover video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cover.video{ aspect-ratio:16/9; }
   .cover .ph-label{
     font-family:'JetBrains Mono', monospace;
     font-size:12.5px;
@@ -397,9 +398,9 @@
     <div><div class="k">Year</div><div class="v">2025</div></div>
   </div>
 
-  <!-- COVER IMAGE — replace with the uploaded cover photo -->
-  <div class="cover" id="coverSlot">
-    <img src="Images/yale/cover.jpg" alt="Yale School of Art website redesign cover">
+  <!-- COVER VIDEO - autoplays on a loop whenever the page opens -->
+  <div class="cover video" id="coverSlot">
+    <video src="Images/yale/intro.mp4" autoplay muted loop playsinline preload="auto" aria-label="Yale School of Art redesign intro video"></video>
   </div>
 
   <section>
