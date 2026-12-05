@@ -33,10 +33,23 @@
   .mono{ font-family:'JetBrains Mono', monospace; }
 
   .page{
+    position:relative;
     max-width:720px;
     margin:0 auto;
     padding:36px 24px 100px;
   }
+  /* dashed vertical grid lines on the left and right edges of the column */
+  .page::before,
+  .page::after{
+    content:'';
+    position:absolute;
+    top:0; bottom:0;
+    width:1px;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+  }
+  .page::before{ left:0; }
+  .page::after{ right:0; }
 
   /* ---- Back ---- */
   .back-link{
@@ -355,6 +368,10 @@
   @media (max-width:640px){
     .work-preview{ display:none; }
   }
+  .pts{ list-style:none; margin:4px 0 0; max-width:62ch; }
+  .pts li{ position:relative; padding:10px 0 10px 24px; border-bottom:1px solid var(--rule); font-size:15px; color:var(--muted); }
+  .pts li:last-child{ border-bottom:0; }
+  .pts li::before{ content:"\2192"; position:absolute; left:0; top:10px; color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:12px; }
 </style>
 </head>
 <body>
@@ -395,7 +412,13 @@
 
   <section>
     <h2>Process</h2>
-    <p>The redesign began with a detailed UX audit of the existing Yale School of Art website to understand its usability challenges and overall user experience. I evaluated the website through heuristic analysis, focusing on navigation, visual hierarchy, content organization, readability, and consistency. The audit helped identify key pain points that were affecting how easily users could find and understand information. Based on these findings, I restructured the information architecture and simplified the navigation system. I then developed cleaner layouts with improved typography, spacing, content grouping, and visual hierarchy. The goal was to create a more intuitive and accessible experience while still retaining the distinctive artistic character of Yale School of Art.</p>
+    <ul class="pts">
+      <li>Started with a detailed UX audit of the existing Yale School of Art website to understand its usability challenges.</li>
+      <li>Evaluated the site through heuristic analysis of navigation, visual hierarchy, content organization, readability, and consistency.</li>
+      <li>Identified the key pain points affecting how easily users could find and understand information.</li>
+      <li>Restructured the information architecture and simplified the navigation system.</li>
+      <li>Developed cleaner layouts with improved typography, spacing, content grouping, and hierarchy, while keeping the distinctive artistic character.</li>
+    </ul>
 
     <!-- PROCESS VISUAL — replace with the uploaded process mockup row -->
     <div class="section-visual" id="processVisual">
@@ -404,8 +427,16 @@
   </section>
 
   <section>
-    <h2>Outcome</h2>
-    <p>The redesigned website transforms the original experience into a cleaner, more structured, and visually balanced interface. Information is organized in a way that makes important content easier to discover and understand. Navigation was simplified to help users move between sections with less effort and confusion. Improved typography, spacing, and content hierarchy create a more readable and consistent experience across the website. The redesign also introduces a stronger visual system that brings together the academic and artistic nature of the institution. Overall, the project demonstrates how a thoughtful UX approach can improve usability without compromising the original character of a brand or institution.</p>
+    <h2>How the redesigned version is more effective and usable for users</h2>
+    <ul class="pts">
+      <li>A cleaner, more structured, and visually balanced interface.</li>
+      <li>Information is organized so important content is easier to discover and understand.</li>
+      <li>Simplified navigation lets users move between sections with less effort and confusion.</li>
+      <li>Improved typography, spacing, and content hierarchy make the experience more readable and consistent.</li>
+      <li>A stronger visual system brings together the academic and artistic nature of the institution.</li>
+      <li>The experience is more intuitive and accessible to use.</li>
+      <li>Usability improves without compromising the original character of the brand.</li>
+    </ul>
 
     <!-- OUTCOME VISUAL — replace with the uploaded outcome mockup row -->
     <div class="section-visual" id="outcomeVisual">
