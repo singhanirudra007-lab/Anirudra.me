@@ -64,16 +64,16 @@
   .banner{
     position:relative;
     margin:0 -24px;
-    aspect-ratio:3 / 1;
-    overflow:hidden;
-    background:var(--panel);
+    padding:16px;
   }
   .banner video{
     display:block;
     width:100%;
-    height:100%;
+    aspect-ratio:3 / 1;
     object-fit:cover;
     object-position:50% 55%;
+    border-radius:12px;
+    background:var(--panel);
   }
 
   /* ---- Dock navbar (bottom center) ---- */
@@ -159,8 +159,9 @@
     flex-direction:column;
     align-items:flex-start;
     text-align:left;
-    max-width:520px;
   }
+  /* keep the text column narrow while the section (and its grid line) spans the full width */
+  .hero-profile > *{ max-width:520px; }
   .avatar-wrap{
     position:relative;
     margin-bottom:20px;
@@ -1167,7 +1168,8 @@
   }
   @media (max-width:640px){
     .page{ padding:0 18px 130px; }
-    .banner{ margin:0 -18px; aspect-ratio:2.4 / 1; }
+    .banner{ margin:0 -18px; padding:12px; }
+    .banner video{ aspect-ratio:2.4 / 1; border-radius:10px; }
     section::before{ left:-18px; right:-18px; }
     .skills-grid, .services-grid, .testi-grid{ grid-template-columns:1fr; }
     .work-preview{ display:none; }
