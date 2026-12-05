@@ -33,10 +33,23 @@
   .mono{ font-family:'JetBrains Mono', monospace; }
 
   .page{
+    position:relative;
     max-width:720px;
     margin:0 auto;
     padding:36px 24px 100px;
   }
+  /* dashed vertical grid lines on the left and right edges of the column */
+  .page::before,
+  .page::after{
+    content:'';
+    position:absolute;
+    top:0; bottom:0;
+    width:1px;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+  }
+  .page::before{ left:0; }
+  .page::after{ right:0; }
 
   /* ---- Back ---- */
   .back-link{
