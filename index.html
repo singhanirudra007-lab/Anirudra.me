@@ -365,6 +365,23 @@
     color:var(--ink);
   }
   .about p:not(.section-label) + p{ margin-top:12px; color:var(--muted); }
+  /* about: muted paragraph with the key phrases lit up in white */
+  .about .about-text p{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    font-size:clamp(16px, 2.6vw, 20px);
+    line-height:1.5;
+    letter-spacing:-0.01em;
+    max-width:none;
+    color:#6B6B6B;
+  }
+  .about .about-text p + p{ margin-top:28px; color:#6B6B6B; }
+  .about .section-label{ margin-bottom:18px; }
+  .about .about-text sup{ font-size:.6em; line-height:0; vertical-align:super; }
+  .about .about-text em{
+    font-style:normal;
+    color:#FFFFFF;
+  }
 
   /* tech stack marquee */
   #techstack{ padding-top:36px; padding-bottom:36px; }
@@ -1232,9 +1249,11 @@
 
   <section id="about" class="about">
     <p class="section-label">// about</p>
-    <h3 class="title">Hello — I'm Anirudra</h3>
-    <p>A Multidisciplinary Designer focused on crafting clean, functional, and visually engaging digital experiences. I blend UI/UX, visual design, and creative thinking to build work that feels both intuitive and impactful. Driven by minimal aesthetics, structured design systems, and attention to detail, I aim to create experiences that connect simplicity with purpose.</p>
-    <p>Outside of work, you'll find me playing badminton, cricket, and tennis. I love staying active, exploring new places, and finding inspiration through everyday experiences — along with studying typography and observing how small details shape meaningful ones.</p>
+    <div class="about-text">
+      <p>Hi, I’m <em>Anirudra Singh</em>, a <em>UX</em> and <em>Interaction Design student</em> who enjoys exploring new ideas, solving everyday problems, and <em>bringing them to life through design</em>.</p>
+      <p>I believe good design lies in <em>the little details</em>. My goal is to <em>stay curious, keep experimenting</em>, and create things that make a difference, while enjoying the process along the way.</p>
+      <p>Outside of design, you'll probably find me <em>playing badminton, cricket, or tennis</em>, exploring new places, or <em>rewatching Suits for the 100<sup>th</sup> time</em>.</p>
+    </div>
   </section>
 
   <section id="techstack">
