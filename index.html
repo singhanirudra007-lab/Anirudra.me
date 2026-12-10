@@ -239,12 +239,15 @@
     .text-slider-item.is-leaving{ transform:none; filter:none; }
   }
   .hero-profile .tagline{
-    font-size:14.5px;
+    font-size:18.5px;
     line-height:1.6;
     color:var(--muted);
     max-width:52ch;
     margin-bottom:26px;
   }
+  .hero-profile .tagline.tagline-first{ margin-bottom:12px; }
+  .hero-profile .tagline em{ font-style:normal; color:#FFFFFF; }
+  .hero-profile > .tagline{ max-width:none; }
   .social-icons{
     display:flex;
     gap:10px;
@@ -1213,7 +1216,8 @@
     </div>
     <h1>Anirudra Singh<svg class="verified-badge" viewBox="0 0 24 24" fill="#1D9BF0" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 14.4 4.1 17.5 3.5 18.5 6.5 21.5 7.5 20.9 10.6 23 13 20.9 15.4 21.5 18.5 18.5 19.5 17.5 22.5 14.4 21.9 12 24 9.6 21.9 6.5 22.5 5.5 19.5 2.5 18.5 3.1 15.4 1 13 3.1 10.6 2.5 7.5 5.5 6.5 6.5 3.5 9.6 4.1Z"/><path d="M8.5 12.3 10.8 14.6 15.5 9.4" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <p class="role"><span class="text-slider" id="roleSlider" aria-live="off"><span class="text-slider-item is-active">🎨 21 UIUX DESIGNER</span></span></p>
-    <p class="tagline">For me, design is storytelling — each element plays a role in guiding users through an experience that feels intuitive and engaging.</p>
+    <p class="tagline tagline-first">Hi, I’m <em>Anirudra Singh</em>, a <em>User Experience</em> and <em>Interaction Design student</em> who enjoys <em>solving everyday problems</em> through design.</p>
+    <p class="tagline">Outside of design, you'll probably find me <em>playing badminton, cricket, or tennis</em>, exploring new places, or <em>rewatching Suits for the 100th time</em>.</p>
 
     <div class="social-icons">
       <a class="social-btn" href="mailto:dumbdesignr@gmail.com" aria-label="Email">
@@ -1240,19 +1244,6 @@
         <span class="social-tip">GitHub</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
       </a>
-    </div>
-
-    <a class="btn btn-primary glass-cta" href="https://drive.google.com/file/d/1BRiXx4gS6QX40xZf1acdRj29mW5ANqSN/view?usp=sharing" target="_blank" rel="noopener">
-      <span>↓ Download Resume</span>
-    </a>
-  </section>
-
-  <section id="about" class="about">
-    <p class="section-label">// about</p>
-    <div class="about-text">
-      <p>Hi, I’m <em>Anirudra Singh</em>, a <em>User Experience</em> and <em>Interaction Design student</em> who enjoys exploring new ideas, solving everyday problems, and <em>bringing them to life through design</em>.</p>
-      <p>I believe good design lies in <em>the little details</em>. My goal is to <em>stay curious, keep experimenting</em>, and create things that make a difference, while enjoying the process along the way.</p>
-      <p>Outside of design, you'll probably find me <em>playing badminton, cricket, or tennis</em>, exploring new places, or <em>rewatching Suits for the 100<sup>th</sup> time</em>.</p>
     </div>
   </section>
 
@@ -1469,6 +1460,7 @@
       <a href="https://www.linkedin.com/in/anirudra-s-1ab2b5263/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="social-tip">LinkedIn</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
       <a href="https://www.instagram.com/noncoder_/" target="_blank" rel="noopener" aria-label="Instagram"><span class="social-tip">Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
       <a href="https://github.com/singhanirudra007-lab" target="_blank" rel="noopener" aria-label="GitHub"><span class="social-tip">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a href="https://drive.google.com/file/d/1BRiXx4gS6QX40xZf1acdRj29mW5ANqSN/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume"><span class="social-tip">Resume</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></a>
     </div>
 
     <div class="foot-quote">
@@ -1802,10 +1794,6 @@
     <a class="dock-item" href="#top" data-index="0">
       <span class="dock-label">Home</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-    </a>
-    <a class="dock-item" href="#about" data-index="1">
-      <span class="dock-label">About</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
     </a>
     <a class="dock-item" href="#game" data-index="2">
       <span class="dock-label">Game</span>
