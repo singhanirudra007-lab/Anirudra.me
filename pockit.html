@@ -24,6 +24,7 @@
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
 
+  html,body{ overflow-x:clip; }
   body{
     background:var(--bg);
     color:var(--ink);
@@ -50,10 +51,23 @@
     top:0; bottom:0;
     width:1px;
     pointer-events:none;
-    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+    background:rgba(255,255,255,.14);
   }
   .page::before{ left:0; }
   .page::after{ right:0; }
+
+  /* full-width hatched divider band between sections */
+  .band{
+    position:relative;
+    left:50%;
+    width:100vw;
+    margin:-12px 0 44px -50vw;
+    height:28px;
+    pointer-events:none;
+    border-top:1px solid rgba(255,255,255,.14);
+    border-bottom:1px solid rgba(255,255,255,.14);
+    background:repeating-linear-gradient(-45deg, rgba(255,255,255,.10) 0 1px, transparent 1px 7px);
+  }
 
   /* ---- Back ---- */
   .back-link{
@@ -434,6 +448,7 @@
     <video src="Images/Pockit/intro.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Pockit intro video"></video>
   </div>
 
+  <div class="band"></div>
   <section>
     <p class="section-label">// 01</p>
     <h2>Problem Identification</h2>
@@ -450,6 +465,7 @@
     </div>
   </section>
 
+  <div class="band"></div>
   <section>
     <p class="section-label">// 02</p>
     <h2>Solution</h2>
@@ -502,6 +518,7 @@
     <p>Reusable vector icons (16-26 px source sizes) cover home, target, laptop, shield, calendar, gift, user, card, phone, bank, clock, add, back, bell, search and spark.</p>
   </section>
 
+  <div class="band"></div>
   <section>
     <p class="section-label">// 03</p>
     <h2>How the designed app solves that problem</h2>
@@ -555,14 +572,16 @@
 
   </section>
 
-  <section style="text-align:center; border-top:1px solid var(--rule); padding-top:48px;">
+  <div class="band"></div>
+  <section style="text-align:center;">
     <p class="section-label" style="text-align:center; margin-left:auto; margin-right:auto;">// thank you</p>
     <h2 style="font-size:26px;">Thanks for reading.</h2>
     <p style="margin:0 auto;">If this approach to thoughtful, user-centred product design resonates with what you're building, I'd love to hear about it.</p>
     <a href="mailto:dumbdesignr@gmail.com" class="mono" style="display:inline-block; margin-top:22px; padding:12px 24px; border:1px solid var(--rule); border-radius:999px; font-size:13px;">✉ Get in touch</a>
   </section>
 
-  <section style="border-top:1px solid var(--rule); padding-top:40px;">
+  <div class="band"></div>
+  <section>
     <p class="section-label">// more projects</p>
     <div class="work-list" id="moreWorkList">
       <a class="work-item" data-index="0" href="yale.html">
