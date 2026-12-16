@@ -1118,6 +1118,27 @@
     .swiper-col{ max-width:280px; }
     .spotify-card{ max-width:280px; }
   }
+
+  /* cursor-following buddy */
+  .buddy{
+    position:fixed; top:0; left:0;
+    width:64px;
+    z-index:60;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .3s ease;
+    will-change:transform;
+  }
+  .buddy.is-on{ opacity:1; }
+  .buddy img{
+    display:block; width:100%; height:auto;
+    image-rendering:pixelated;
+    filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
+    transform-origin:50% 100%;
+  }
+  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
+    .buddy{ display:none; }
+  }
 </style>
 </head>
 <body>
@@ -1725,6 +1746,40 @@
 
     volFill.style.width = volume + '%';
     renderTrack();
+  })();
+</script>
+
+<div class="buddy" id="buddy" aria-hidden="true"><img id="buddyImg" src="Images/misc/claude-buddy.png" alt=""></div>
+<script>
+  (function(){
+    var buddy = document.getElementById('buddy');
+    var img = document.getElementById('buddyImg');
+    if(!buddy || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var target = {x:0, y:0}, pos = {x:0, y:0}, started = false, facing = 1, tilt = 0, t0 = performance.now();
+
+    window.addEventListener('mousemove', function(e){
+      target.x = e.clientX; target.y = e.clientY;
+      if(!started){ pos.x = target.x; pos.y = target.y; started = true; buddy.classList.add('is-on'); }
+    });
+    document.addEventListener('mouseleave', function(){ buddy.classList.remove('is-on'); });
+    document.addEventListener('mouseenter', function(){ if(started) buddy.classList.add('is-on'); });
+
+    function loop(now){
+      // sit just below-right of the pointer so it never covers it
+      var tx = target.x + 22, ty = target.y + 16;
+      var dx = tx - pos.x, dy = ty - pos.y;
+      pos.x += dx * 0.12;
+      pos.y += dy * 0.12;
+      var speed = Math.min(Math.sqrt(dx*dx + dy*dy), 160);
+      // the sprite faces left; flip it when the cursor is to its right
+      if(Math.abs(dx) > 6) facing = dx > 0 ? -1 : 1;
+      tilt += ((dx * 0.04) - tilt) * 0.2;
+      var hop = speed > 8 ? Math.abs(Math.sin((now - t0) / 90)) * Math.min(speed / 12, 7) : 0;
+      buddy.style.transform = 'translate3d(' + (pos.x - 32) + 'px,' + (pos.y - 56 - hop) + 'px,0)';
+      img.style.transform = 'scaleX(' + facing + ') rotate(' + (tilt * facing) + 'deg)';
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   })();
 </script>
 
