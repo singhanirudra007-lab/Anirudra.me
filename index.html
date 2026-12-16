@@ -1130,6 +1130,16 @@
     will-change:transform;
   }
   .buddy.is-on{ opacity:1; }
+  .buddy::after{
+    content:'z z z';
+    position:absolute; left:46px; top:-10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:2px;
+    color:rgba(255,255,255,.75);
+    opacity:0; transition:opacity .4s ease;
+  }
+  .buddy.is-sleeping::after{ opacity:1; animation:buddy-z 1.6s ease-in-out infinite; }
+  @keyframes buddy-z{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
   .buddy img{
     display:block; width:100%; height:auto;
     image-rendering:pixelated;
@@ -1755,28 +1765,63 @@
     var buddy = document.getElementById('buddy');
     var img = document.getElementById('buddyImg');
     if(!buddy || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var target = {x:0, y:0}, pos = {x:0, y:0}, started = false, facing = 1, tilt = 0, t0 = performance.now();
+
+    // oneko-style: the buddy runs to the cursor at a steady speed, stops a little
+    // short of it, sits idle, and falls asleep if the cursor stays still.
+    var SPEED = 230;          // px per second while running
+    var STOP_DIST = 56;       // how close it gets before stopping
+    var SLEEP_AFTER = 5000;   // ms of stillness before it naps
+
+    var cursor = null;
+    var pos = { x: 40, y: window.innerHeight - 40 };
+    var facing = 1, state = 'idle', lastMove = performance.now(), last = performance.now();
+    buddy.classList.add('is-on');
 
     window.addEventListener('mousemove', function(e){
-      target.x = e.clientX; target.y = e.clientY;
-      if(!started){ pos.x = target.x; pos.y = target.y; started = true; buddy.classList.add('is-on'); }
+      cursor = { x: e.clientX, y: e.clientY };
+      lastMove = performance.now();
     });
-    document.addEventListener('mouseleave', function(){ buddy.classList.remove('is-on'); });
-    document.addEventListener('mouseenter', function(){ if(started) buddy.classList.add('is-on'); });
+    window.addEventListener('resize', function(){
+      if(!cursor) pos.y = window.innerHeight - 40;
+    });
 
     function loop(now){
-      // sit just below-right of the pointer so it never covers it
-      var tx = target.x + 22, ty = target.y + 16;
-      var dx = tx - pos.x, dy = ty - pos.y;
-      pos.x += dx * 0.12;
-      pos.y += dy * 0.12;
-      var speed = Math.min(Math.sqrt(dx*dx + dy*dy), 160);
-      // the sprite faces left; flip it when the cursor is to its right
-      if(Math.abs(dx) > 6) facing = dx > 0 ? -1 : 1;
-      tilt += ((dx * 0.04) - tilt) * 0.2;
-      var hop = speed > 8 ? Math.abs(Math.sin((now - t0) / 90)) * Math.min(speed / 12, 7) : 0;
-      buddy.style.transform = 'translate3d(' + (pos.x - 32) + 'px,' + (pos.y - 56 - hop) + 'px,0)';
-      img.style.transform = 'scaleX(' + facing + ') rotate(' + (tilt * facing) + 'deg)';
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      var running = false;
+
+      if(cursor){
+        var dx = cursor.x - pos.x, dy = cursor.y - pos.y;
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist > STOP_DIST + 2){
+          var step = Math.min(SPEED * dt, dist - STOP_DIST);
+          pos.x += dx / dist * step;
+          pos.y += dy / dist * step;
+          running = true;
+          if(Math.abs(dx) > 4) facing = dx > 0 ? -1 : 1; // sprite faces left
+        } else if(Math.abs(dx) > 4){
+          facing = dx > 0 ? -1 : 1; // keep looking at the cursor
+        }
+      }
+
+      var sleeping = !running && (now - lastMove > SLEEP_AFTER);
+      state = running ? 'run' : (sleeping ? 'sleep' : 'idle');
+
+      var bob = 0, sx = facing, sy = 1, rot = 0;
+      if(state === 'run'){
+        var ph = now / 70;
+        bob = Math.abs(Math.sin(ph)) * 6;
+        sy = 1 + Math.sin(ph * 2) * 0.04;
+        rot = Math.sin(ph) * 3 * facing;
+      } else if(state === 'idle'){
+        sy = 1 + Math.sin(now / 420) * 0.025;
+      } else {
+        sy = 0.9 + Math.sin(now / 900) * 0.02;
+        rot = 8 * facing * -1;
+      }
+      buddy.style.transform = 'translate3d(' + (pos.x - 32) + 'px,' + (pos.y - 56 - bob) + 'px,0)';
+      img.style.transform = 'scale(' + sx + ',' + sy + ') rotate(' + rot + 'deg)';
+      buddy.classList.toggle('is-sleeping', state === 'sleep');
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
