@@ -24,6 +24,7 @@
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
 
+  html,body{ overflow-x:clip; }
   body{
     background:var(--bg);
     color:var(--ink);
@@ -50,10 +51,23 @@
     top:0; bottom:0;
     width:1px;
     pointer-events:none;
-    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.22) 0 4px, transparent 4px 9px);
+    background:rgba(255,255,255,.14);
   }
   .page::before{ left:0; }
   .page::after{ right:0; }
+
+  /* full-width hatched divider band between sections */
+  .band{
+    position:relative;
+    left:50%;
+    width:100vw;
+    margin:-12px 0 44px -50vw;
+    height:28px;
+    pointer-events:none;
+    border-top:1px solid rgba(255,255,255,.14);
+    border-bottom:1px solid rgba(255,255,255,.14);
+    background:repeating-linear-gradient(-45deg, rgba(255,255,255,.10) 0 1px, transparent 1px 7px);
+  }
 
   /* ---- Back ---- */
   .back-link{
@@ -363,16 +377,19 @@
     <img src="Images/skynn/cover.jpg" alt="SKYNN — Brand Identity cover">
   </div>
 
+  <div class="band"></div>
   <section>
     <h2>Brand Objective</h2>
     <p>The goal was to create a memorable and premium visual identity for SKYNN that communicates sophistication, confidence, and modern elegance. The challenge was to build a brand presence that feels bold yet refined while standing out within the luxury fragrance market.</p>
   </section>
 
+  <div class="band"></div>
   <section>
     <h2>Brand Essence</h2>
     <p>SKYNN's voice is bold, modern, and unapologetically expressive. The brand communicates confidence through a tone that feels direct, contemporary, and elevated with sophistication. Its personality balances strength with minimalism, creating a presence that feels aspirational, fearless, and premium.</p>
   </section>
 
+  <div class="band"></div>
   <section>
     <h2>Visual Identity System</h2>
     <p>The identity system was developed through bold typographic exploration supported by a high-contrast visual language. A striking palette of deep blue, black, and white was chosen to create strong recognition and premium recall, while clean structural compositions ensured consistency and adaptability across multiple brand touchpoints.</p>
@@ -395,6 +412,7 @@
     </div>
   </section>
 
+  <div class="band"></div>
   <section>
     <h2>Brand Expression</h2>
     <p>The final identity positions SKYNN as a confident and elevated fragrance brand with a distinctive visual presence. The bold typography, sharp contrast, and minimalist execution create a cohesive system that communicates contemporary luxury with clarity and impact.</p>
@@ -424,6 +442,7 @@
     </div>
   </section>
 
+  <div class="band"></div>
   <section>
     <h2>Brand Applications</h2>
     <p>The visual identity was translated across packaging, product mockups, shopping bags, promotional merchandise, and branded accessories. Each application reinforces SKYNN's premium positioning while demonstrating the flexibility and consistency of the brand system across physical and digital experiences.</p>
@@ -436,14 +455,16 @@
     <div class="mockup" id="mockup5"><img src="Images/skynn/mockup-5.jpg" alt="SKYNN shopping bag"></div>
   </section>
 
-  <section style="text-align:center; border-top:1px solid var(--rule); padding-top:48px;">
+  <div class="band"></div>
+  <section style="text-align:center;">
     <p class="section-label" style="text-align:center; margin-left:auto; margin-right:auto;">// thank you</p>
     <h2 style="font-size:26px;">Thanks for reading.</h2>
     <p style="margin:0 auto;">If SKYNN's approach to bold, minimal identity work resonates with what you're building, I'd love to hear about it.</p>
     <a href="mailto:dumbdesignr@gmail.com" class="mono" style="display:inline-block; margin-top:22px; padding:12px 24px; border:1px solid var(--rule); border-radius:999px; font-size:13px;">✉ Get in touch</a>
   </section>
 
-  <section style="border-top:1px solid var(--rule); padding-top:40px;">
+  <div class="band"></div>
+  <section>
     <p class="section-label">// more projects</p>
     <div class="work-list" id="moreWorkList">
       <a class="work-item" data-index="0" href="pockit.html">
