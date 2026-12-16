@@ -765,14 +765,14 @@
     display:flex;
     flex-direction:column;
     align-items:center;
+    justify-content:center;
     gap:14px;
   }
   .swiper-stack{
     position:relative;
     width:100%;
-    flex:1;
-    min-height:420px;
-    margin-bottom:24px;
+    aspect-ratio:1 / 1.414;
+    margin-bottom:28px;
     touch-action:none;
   }
   .swiper-card{
@@ -789,7 +789,7 @@
   .swiper-card:active{ cursor:grabbing; }
   .swiper-card img{
     width:100%; height:100%;
-    object-fit:cover;
+    object-fit:contain;
     display:block;
     pointer-events:none;
     -webkit-user-drag:none;
@@ -1116,7 +1116,6 @@
     .work-preview{ display:none; }
     .midnight-wrap{ grid-template-columns:1fr; gap:36px; }
     .swiper-col{ max-width:280px; }
-    .swiper-stack{ flex:none; height:380px; min-height:0; }
     .spotify-card{ max-width:280px; }
   }
 </style>
