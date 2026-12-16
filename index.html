@@ -798,258 +798,141 @@
     color:var(--muted);
   }
 
-  /* spotify player */
+  /* music player: retro recorder device */
   .spotify-card{
     width:100%;
     max-width:320px;
+    flex-shrink:0;
     display:flex;
     flex-direction:column;
-    gap:14px;
-    flex-shrink:0;
-    padding:22px 20px 24px;
-    border-radius:20px;
-    border:1px solid var(--rule);
-    background:var(--panel);
-    transition:border-color .3s ease, background .3s ease;
+    gap:12px;
+    padding:14px 14px 16px;
+    border-radius:22px;
+    background:linear-gradient(180deg,#EDE6D5 0%,#DDD4BF 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.7), inset 0 -6px 0 rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.55);
+    color:#2B2B2B;
   }
-  .spotify-card:hover{
-    border-color:#3A3A3A;
-    background:var(--panel-hover);
-  }
-
-  .spotify-head{ display:flex; }
-  .spotify-brand{ display:flex; align-items:center; gap:10px; }
-  .spotify-logo{
-    width:34px; height:34px;
-    border-radius:50%;
-    background:#1DB954;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-  }
-  .spotify-logo svg{ width:19px; height:19px; fill:#000; }
-  .spotify-brand-text .name{
-    font-size:13.5px;
-    font-weight:600;
-    color:var(--ink);
-  }
-  .spotify-brand-text .sub{
-    font-family:'JetBrains Mono', monospace;
-    font-size:9.5px;
-    letter-spacing:.06em;
-    color:var(--muted);
-  }
-
-  .spotify-desc{
-    font-size:12.5px;
-    line-height:1.5;
-    color:var(--muted);
-  }
-
-  .spotify-divider{
-    height:1px;
-    background:var(--rule);
-  }
-
-  .spotify-art{
+  .rec-screen{
     position:relative;
-    width:100%;
-    aspect-ratio:1/1;
+    height:170px;
     border-radius:12px;
     overflow:hidden;
-    background:#0a0a0a;
+    background:#141414;
+    box-shadow:inset 0 0 0 2px #2A2A2A, inset 0 6px 18px rgba(0,0,0,.6);
   }
-  .spotify-art img{
+  .rec-screen img{
+    position:absolute; inset:0;
     width:100%; height:100%;
     object-fit:cover;
-    display:block;
+    opacity:.55;
+    filter:grayscale(.35) contrast(1.05);
   }
-  .spotify-art-overlay{
-    position:absolute; inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:rgba(0,0,0,0);
-    opacity:0;
-    transition:opacity .2s ease, background .2s ease;
+  .rec-screen::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
   }
-  .spotify-art:hover .spotify-art-overlay{
-    opacity:1;
-    background:rgba(0,0,0,.35);
+  .rec-top{
+    position:absolute; top:10px; left:12px; right:12px; z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px; letter-spacing:.04em;
+    color:#7BD88F;
   }
-  .spotify-play-big{
-    width:52px; height:52px;
-    border-radius:50%;
-    background:#1DB954;
-    border:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    box-shadow:0 8px 20px rgba(0,0,0,.4);
-    transition:transform .15s ease;
-  }
-  .spotify-play-big:hover{ transform:scale(1.06); }
-  .spotify-play-big svg{ width:22px; height:22px; fill:#000; }
-
+  .rec-status{ display:flex; align-items:center; gap:6px; }
+  .rec-led{ width:7px; height:7px; border-radius:50%; background:#5a2a26; }
+  .rec-playing .rec-led{ background:#FF4B3A; box-shadow:0 0 8px #FF4B3A; }
   .spotify-like{
-    position:absolute;
-    top:10px; right:10px;
-    width:32px; height:32px;
-    border-radius:50%;
-    border:none;
-    background:rgba(0,0,0,.5);
-    backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    color:#fff;
+    background:none; border:0; padding:0; cursor:pointer;
+    color:#C9D3CD; display:flex;
   }
-  .spotify-like svg{
-    width:15px; height:15px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:2;
-    transition:fill .2s ease, stroke .2s ease;
+  .spotify-like svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .spotify-like.liked{ color:#FF4B3A; }
+  .spotify-like.liked svg{ fill:#FF4B3A; }
+  .rec-track{
+    position:absolute; left:12px; right:12px; bottom:50px; z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    color:#E9F3EC;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);
   }
-  .spotify-like.liked{ color:#1DB954; }
-  .spotify-like.liked svg{ fill:#1DB954; }
-
+  .rec-track .track-title{ font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rec-track .track-artist{ font-size:10.5px; color:#B8C6BD; }
   .spotify-bars{
-    display:flex;
-    align-items:flex-end;
-    gap:3px;
-    height:16px;
+    position:absolute; left:12px; right:12px; bottom:12px; z-index:2;
+    height:30px;
+    display:flex; align-items:center; justify-content:space-between; gap:2px;
   }
   .spotify-bar{
-    width:3px;
-    height:4px;
-    border-radius:2px;
-    background:var(--rule);
-    transition:background .2s ease;
+    flex:1; min-width:1px; max-width:3px;
+    height:calc(var(--h) * 1%);
+    background:rgba(255,255,255,.35);
+    border-radius:1px;
+    transform-origin:center;
   }
-  .spotify-bar.active{
-    background:#1DB954;
-    animation:spotify-bounce 0.9s ease-in-out infinite;
-  }
-  .spotify-bar.active:nth-child(1){ animation-delay:0s; }
-  .spotify-bar.active:nth-child(2){ animation-delay:.15s; }
-  .spotify-bar.active:nth-child(3){ animation-delay:.3s; }
-  .spotify-bar.active:nth-child(4){ animation-delay:.1s; }
-  .spotify-bar.active:nth-child(5){ animation-delay:.25s; }
-  @keyframes spotify-bounce{
-    0%, 100%{ height:4px; }
-    50%{ height:16px; }
-  }
+  .spotify-bar.played{ background:#F5F5F0; }
+  .spotify-bar.active{ animation:rec-wave .7s ease-in-out infinite alternate; }
+  @keyframes rec-wave{ from{ transform:scaleY(.45); } to{ transform:scaleY(1); } }
 
-  .spotify-footer{ display:flex; flex-direction:column; gap:10px; }
-
-  .spotify-progress{
-    width:100%;
-    height:4px;
-    border-radius:2px;
-    background:var(--rule);
-    cursor:pointer;
-    overflow:hidden;
+  .rec-speaker{
+    height:34px;
+    margin:0 2px;
+    background-image:radial-gradient(circle, #3a3a3a 1.3px, transparent 1.6px);
+    background-size:6px 6px;
+    opacity:.85;
   }
-  .spotify-progress-fill{
-    height:100%;
-    border-radius:2px;
-    background:#1DB954;
-    width:0%;
+  .rec-controls{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:7px;
+    height:112px;
   }
-
-  .spotify-meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:10px;
+  .rec-btn{
+    border:0; cursor:pointer;
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    background:#C5D0CB;
+    color:#2B3A36;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(0,0,0,.18);
+    transition:transform .12s ease, filter .12s ease;
   }
-  .spotify-meta .track-title{
-    font-size:13px;
-    font-weight:600;
-    color:var(--ink);
-  }
-  .spotify-meta .track-artist{
-    font-size:11.5px;
-    color:var(--muted);
-    margin-top:2px;
-  }
-  .spotify-meta .track-time{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    color:var(--muted);
-    white-space:nowrap;
-    flex-shrink:0;
-  }
-
-  .spotify-controls{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-  }
-  .spotify-transport{
-    display:flex;
-    align-items:center;
-    gap:16px;
-  }
-  .spotify-btn{
-    background:none;
-    border:none;
-    color:var(--muted);
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:0;
-    transition:color .15s ease;
-  }
-  .spotify-btn:hover{ color:var(--ink); }
-  .spotify-btn svg{ width:18px; height:18px; fill:currentColor; }
+  .rec-btn:hover{ filter:brightness(1.05); }
+  .rec-btn:active{ transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
+  .rec-btn svg{ width:16px; height:16px; fill:currentColor; }
   .spotify-play{
-    width:32px; height:32px;
-    border-radius:50%;
-    background:#fff;
-    border:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
+    grid-column:1 / 3; grid-row:1 / 3;
+    background:#F2503F;
+    color:#fff;
+    border-radius:10px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 rgba(0,0,0,.22);
   }
-  .spotify-play svg{ width:15px; height:15px; fill:#000; }
-
-  .spotify-volume{
-    display:flex;
-    align-items:center;
-    gap:6px;
+  .spotify-play svg{ width:34px; height:34px; }
+  .rec-stop{ grid-column:3; grid-row:2; }
+  .rec-stop svg{ width:15px; height:15px; }
+  .rec-skip{ grid-column:3; grid-row:1; display:grid; grid-template-columns:1fr 1fr; gap:7px; background:none; box-shadow:none; padding:0; }
+  .rec-skip .rec-btn{ border-radius:8px; }
+  .rec-base{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:2px 6px 0;
   }
-  .spotify-vol-icon{
-    color:var(--muted);
-    display:flex;
-    flex-shrink:0;
+  .rec-pills{ display:flex; gap:6px; }
+  .rec-pills span{ width:38px; height:7px; border-radius:4px; background:#2B2B2B; }
+  .rec-vol{
+    position:relative; width:46px; height:9px; border-radius:5px;
+    background:#2B2B2B; cursor:pointer; overflow:hidden;
   }
-  .spotify-vol-icon svg{
-    width:14px; height:14px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:2;
+  .rec-vol-fill{ height:100%; background:#F2503F; border-radius:5px; }
+  .rec-time{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    padding-top:2px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px; color:#4a463d; letter-spacing:.04em;
   }
-  .spotify-vol-bar{
-    width:52px; height:3px;
-    border-radius:2px;
-    background:var(--rule);
-    cursor:pointer;
-    overflow:hidden;
+  .spotify-progress{
+    width:70%; height:5px; border-radius:3px;
+    background:rgba(0,0,0,.15);
+    cursor:pointer; overflow:hidden;
   }
-  .spotify-vol-fill{
-    height:100%;
-    border-radius:2px;
-    background:var(--muted);
-  }
+  .spotify-progress-fill{ height:100%; width:0; background:#F2503F; }
 
   /* testimonials */
   .testi-list{
@@ -1437,72 +1320,42 @@
 
       <div class="spotify-card" id="spotifyCard">
         <audio id="spotifyAudio" preload="metadata"></audio>
-        <div class="spotify-head">
-          <div class="spotify-brand">
-            <div class="spotify-logo">
-              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            </div>
-            <div class="spotify-brand-text">
-              <div class="name">Spotify</div>
-              <div class="sub">CURRENT ROTATION</div>
-            </div>
-          </div>
-        </div>
-        <p class="spotify-desc">The playlist on loop while I design — drag the progress bar, skip a track, see what's playing.</p>
-        <div class="spotify-divider"></div>
-
-        <div class="spotify-art">
+        <div class="rec-screen">
           <img id="spotifyArt" src="" alt="Album art">
-          <div class="spotify-art-overlay">
-            <button class="spotify-play-big" id="spotifyPlayBig" aria-label="Play">
-              <svg id="spotifyPlayBigIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <div class="rec-top">
+            <span class="rec-status"><span>PLAYING</span><span class="rec-led"></span></span>
+            <button class="spotify-like" id="spotifyLike" aria-label="Like">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
             </button>
           </div>
-          <button class="spotify-like" id="spotifyLike" aria-label="Like">
-            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <div class="rec-track">
+            <div class="track-title" id="spotifyTitle"></div>
+            <div class="track-artist" id="spotifyArtist"></div>
+          </div>
+          <div class="spotify-bars" id="spotifyBars"></div>
+        </div>
+
+        <div class="rec-speaker"></div>
+
+        <div class="rec-controls">
+          <button class="rec-btn spotify-play" id="spotifyPlay" aria-label="Play">
+            <svg id="spotifyPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
+          <div class="rec-skip">
+            <button class="rec-btn" id="spotifyPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+            <button class="rec-btn" id="spotifyNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+          </div>
+          <button class="rec-btn rec-stop" id="spotifyStop" aria-label="Stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
         </div>
 
-        <div class="spotify-bars" id="spotifyBars">
-          <span class="spotify-bar"></span>
-          <span class="spotify-bar"></span>
-          <span class="spotify-bar"></span>
-          <span class="spotify-bar"></span>
-          <span class="spotify-bar"></span>
+        <div class="rec-base">
+          <div class="rec-pills"><span></span><span></span></div>
+          <div class="rec-vol" id="spotifyVolBar" aria-label="Volume"><div class="rec-vol-fill" id="spotifyVolFill"></div></div>
         </div>
 
-        <div class="spotify-footer">
-          <div class="spotify-progress" id="spotifyProgress">
-            <div class="spotify-progress-fill" id="spotifyProgressFill"></div>
-          </div>
-          <div class="spotify-meta">
-            <div>
-              <div class="track-title" id="spotifyTitle"></div>
-              <div class="track-artist" id="spotifyArtist"></div>
-            </div>
-            <div class="track-time" id="spotifyTime">0:00 / 0:00</div>
-          </div>
-          <div class="spotify-controls">
-            <div class="spotify-transport">
-              <button class="spotify-btn" id="spotifyPrev" aria-label="Previous">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-              </button>
-              <button class="spotify-play" id="spotifyPlay" aria-label="Play">
-                <svg id="spotifyPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </button>
-              <button class="spotify-btn" id="spotifyNext" aria-label="Next">
-                <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zm-9.5 6L15 6v12z"/></svg>
-              </button>
-            </div>
-            <div class="spotify-volume">
-              <span class="spotify-vol-icon">
-                <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-              </span>
-              <div class="spotify-vol-bar" id="spotifyVolBar">
-                <div class="spotify-vol-fill" id="spotifyVolFill"></div>
-              </div>
-            </div>
-          </div>
+        <div class="rec-time">
+          <span id="spotifyTime">0:00 / 0:00</span>
+          <div class="spotify-progress" id="spotifyProgress"><div class="spotify-progress-fill" id="spotifyProgressFill"></div></div>
         </div>
       </div>
     </div>
@@ -1776,14 +1629,28 @@
     var progressBar = document.getElementById('spotifyProgress');
     var playBtn = document.getElementById('spotifyPlay');
     var playIcon = document.getElementById('spotifyPlayIcon');
-    var playBig = document.getElementById('spotifyPlayBig');
-    var playBigIcon = document.getElementById('spotifyPlayBigIcon');
+    var stopBtn = document.getElementById('spotifyStop');
+    var recScreen = card;
     var prevBtn = document.getElementById('spotifyPrev');
     var nextBtn = document.getElementById('spotifyNext');
     var likeBtn = document.getElementById('spotifyLike');
     var volBar = document.getElementById('spotifyVolBar');
     var volFill = document.getElementById('spotifyVolFill');
-    var bars = document.querySelectorAll('#spotifyBars .spotify-bar');
+    var barsWrap = document.getElementById('spotifyBars');
+    var BAR_COUNT = 44;
+    for(var k = 0; k < BAR_COUNT; k++){
+      var bEl = document.createElement('span');
+      bEl.className = 'spotify-bar';
+      var env = Math.sin((k / BAR_COUNT) * Math.PI);
+      var h = 18 + Math.abs(Math.sin(k * 1.7) * Math.cos(k * 0.6)) * 70 * (0.4 + env * 0.6);
+      bEl.style.setProperty('--h', Math.min(100, h).toFixed(0));
+      bEl.style.animationDelay = ((k * 53) % 400) + 'ms';
+      barsWrap.appendChild(bEl);
+    }
+    var bars = barsWrap.querySelectorAll('.spotify-bar');
+    function paintBars(pct){
+      bars.forEach(function(b, n){ b.classList.toggle('played', (n / BAR_COUNT) * 100 < pct); });
+    }
 
     var index = 0, isPlaying = false, volume = 75;
 
@@ -1804,6 +1671,7 @@
       audioEl.src = t.audio;
       audioEl.volume = volume / 100;
       progressFill.style.width = '0%';
+      paintBars(0);
       timeEl.textContent = '0:00 / 0:00';
     }
 
@@ -1825,7 +1693,7 @@
 
     function updatePlayButtons(){
       playIcon.innerHTML = isPlaying ? PAUSE_ICON : PLAY_ICON;
-      playBigIcon.innerHTML = isPlaying ? PAUSE_ICON : PLAY_ICON;
+      card.classList.toggle('rec-playing', isPlaying);
       bars.forEach(function(b){ b.classList.toggle('active', isPlaying); });
     }
 
@@ -1844,12 +1712,18 @@
       if(!audioEl.duration) return;
       var pct = (audioEl.currentTime / audioEl.duration) * 100;
       progressFill.style.width = pct + '%';
+      paintBars(pct);
       timeEl.textContent = fmt(audioEl.currentTime) + ' / ' + fmt(audioEl.duration);
     });
     audioEl.addEventListener('ended', nextTrack);
 
     playBtn.addEventListener('click', function(){ setPlaying(!isPlaying); });
-    playBig.addEventListener('click', function(){ setPlaying(!isPlaying); });
+    stopBtn.addEventListener('click', function(){
+      setPlaying(false);
+      audioEl.currentTime = 0;
+      progressFill.style.width = '0%';
+      paintBars(0);
+    });
     nextBtn.addEventListener('click', nextTrack);
     prevBtn.addEventListener('click', prevTrack);
 
