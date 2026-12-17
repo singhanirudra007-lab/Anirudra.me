@@ -1122,7 +1122,7 @@
   /* cursor-following buddy */
   .buddy{
     position:fixed; top:0; left:0;
-    width:64px;
+    width:32px;
     z-index:60;
     pointer-events:none;
     opacity:0;
@@ -1132,9 +1132,9 @@
   .buddy.is-on{ opacity:1; }
   .buddy::after{
     content:'z z z';
-    position:absolute; left:46px; top:-10px;
+    position:absolute; left:22px; top:-12px;
     font-family:'JetBrains Mono', monospace;
-    font-size:11px; letter-spacing:2px;
+    font-size:8px; letter-spacing:1px;
     color:rgba(255,255,255,.75);
     opacity:0; transition:opacity .4s ease;
   }
@@ -1143,7 +1143,7 @@
   .buddy img{
     display:block; width:100%; height:auto;
     image-rendering:pixelated;
-    filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));
     transform-origin:50% 100%;
   }
   @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
@@ -1764,63 +1764,79 @@
   (function(){
     var buddy = document.getElementById('buddy');
     var img = document.getElementById('buddyImg');
+    var video = document.querySelector('.banner video');
     if(!buddy || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
 
-    // oneko-style: the buddy runs to the cursor at a steady speed, stops a little
-    // short of it, sits idle, and falls asleep if the cursor stays still.
-    var SPEED = 230;          // px per second while running
-    var STOP_DIST = 56;       // how close it gets before stopping
-    var SLEEP_AFTER = 5000;   // ms of stillness before it naps
+    // oneko-style: runs to the cursor at a steady speed and stops a little short of it.
+    // When the cursor stops moving it trots back to its spot on the bottom-left corner
+    // of the banner video, and naps there.
+    var W = 32, H = 31;       // rendered sprite size
+    var SPEED = 210;          // px per second while running
+    var STOP_DIST = 34;       // how close it gets to the cursor
+    var HOME_AFTER = 1400;    // ms of stillness before it heads home
+    var SLEEP_AFTER = 4500;   // ms of stillness before it naps (at home)
+
+    function home(){
+      var r = video ? video.getBoundingClientRect() : { left: 24, bottom: 200 };
+      return { x: r.left + 26, y: r.bottom - 8 };
+    }
 
     var cursor = null;
-    var pos = { x: 40, y: window.innerHeight - 40 };
-    var facing = 1, state = 'idle', lastMove = performance.now(), last = performance.now();
+    var pos = home();
+    var facing = -1, state = 'idle', lastMove = performance.now(), last = performance.now();
     buddy.classList.add('is-on');
 
     window.addEventListener('mousemove', function(e){
       cursor = { x: e.clientX, y: e.clientY };
       lastMove = performance.now();
     });
-    window.addEventListener('resize', function(){
-      if(!cursor) pos.y = window.innerHeight - 40;
-    });
 
     function loop(now){
       var dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      var still = now - lastMove;
+      var h = home();
+      var goingHome = !cursor || still > HOME_AFTER;
+      var target = goingHome ? h : { x: cursor.x, y: cursor.y };
+      var stopAt = goingHome ? 1 : STOP_DIST;
       var running = false;
 
-      if(cursor){
-        var dx = cursor.x - pos.x, dy = cursor.y - pos.y;
-        var dist = Math.sqrt(dx*dx + dy*dy);
-        if(dist > STOP_DIST + 2){
-          var step = Math.min(SPEED * dt, dist - STOP_DIST);
-          pos.x += dx / dist * step;
-          pos.y += dy / dist * step;
-          running = true;
-          if(Math.abs(dx) > 4) facing = dx > 0 ? -1 : 1; // sprite faces left
-        } else if(Math.abs(dx) > 4){
-          facing = dx > 0 ? -1 : 1; // keep looking at the cursor
-        }
+      // if home is far off screen, don't run the whole way, just be there
+      if(goingHome && (h.y < -80 || h.y > window.innerHeight + 80)){
+        pos.x = h.x; pos.y = h.y;
       }
 
-      var sleeping = !running && (now - lastMove > SLEEP_AFTER);
-      state = running ? 'run' : (sleeping ? 'sleep' : 'idle');
+      var dx = target.x - pos.x, dy = target.y - pos.y;
+      var dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist > stopAt + 2){
+        var step = Math.min(SPEED * dt, dist - stopAt);
+        pos.x += dx / dist * step;
+        pos.y += dy / dist * step;
+        running = true;
+        if(Math.abs(dx) > 3) facing = dx > 0 ? -1 : 1; // sprite faces left
+      } else if(goingHome){
+        pos.x = h.x; pos.y = h.y; // stay glued to the banner while resting
+      } else if(Math.abs(dx) > 3){
+        facing = dx > 0 ? -1 : 1;
+      }
 
-      var bob = 0, sx = facing, sy = 1, rot = 0;
+      var atHome = goingHome && !running;
+      state = running ? 'run' : (atHome && still > SLEEP_AFTER ? 'sleep' : 'idle');
+
+      var bob = 0, sy = 1, rot = 0;
       if(state === 'run'){
         var ph = now / 70;
-        bob = Math.abs(Math.sin(ph)) * 6;
+        bob = Math.abs(Math.sin(ph)) * 3;
         sy = 1 + Math.sin(ph * 2) * 0.04;
         rot = Math.sin(ph) * 3 * facing;
       } else if(state === 'idle'){
         sy = 1 + Math.sin(now / 420) * 0.025;
       } else {
         sy = 0.9 + Math.sin(now / 900) * 0.02;
-        rot = 8 * facing * -1;
+        rot = -8 * facing;
       }
-      buddy.style.transform = 'translate3d(' + (pos.x - 32) + 'px,' + (pos.y - 56 - bob) + 'px,0)';
-      img.style.transform = 'scale(' + sx + ',' + sy + ') rotate(' + rot + 'deg)';
+      buddy.style.transform = 'translate3d(' + (pos.x - W / 2) + 'px,' + (pos.y - H - bob) + 'px,0)';
+      img.style.transform = 'scale(' + facing + ',' + sy + ') rotate(' + rot + 'deg)';
       buddy.classList.toggle('is-sleeping', state === 'sleep');
       requestAnimationFrame(loop);
     }
