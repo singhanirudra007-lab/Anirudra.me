@@ -752,16 +752,61 @@
 
   /* midnight drafts */
   .midnight-wrap{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    align-items:stretch;
-    justify-items:center;
-    gap:24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
     margin-top:36px;
+  }
+  /* cover-flow poster carousel */
+  .cf{
+    position:relative;
+    width:100%;
+    height:440px;
+    border-radius:32px;
+    background:radial-gradient(120% 90% at 50% 40%, #151515 0%, #000 70%);
+    overflow:hidden;
+    perspective:1100px;
+    touch-action:pan-y;
+    cursor:grab;
+    user-select:none; -webkit-user-select:none;
+    outline:none;
+  }
+  .cf.dragging{ cursor:grabbing; }
+  .cf-item{
+    position:absolute;
+    left:50%; top:50%;
+    width:236px; height:334px;
+    margin:-167px 0 0 -118px;
+    border-radius:14px;
+    overflow:hidden;
+    background:#111;
+    box-shadow:0 18px 40px rgba(0,0,0,.6);
+    transition:transform .55s cubic-bezier(.22,.8,.3,1), opacity .55s ease, filter .55s ease;
+    will-change:transform, opacity;
+  }
+  .cf.dragging .cf-item{ transition:none; }
+  .cf-item img{
+    width:100%; height:100%;
+    object-fit:contain;
+    display:block;
+    pointer-events:none;
+    -webkit-user-drag:none;
+  }
+  /* fade the side posters toward the bottom like the reference */
+  .cf-item::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.55) 100%);
+    opacity:var(--shade,0);
+    transition:opacity .55s ease;
+  }
+  .cf-hint{
+    text-align:center;
+    margin-top:-14px;
   }
   .swiper-col{
     width:100%;
-    max-width:320px;
+    max-width:none;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -1114,8 +1159,7 @@
     .banner video{ aspect-ratio:2.4 / 1; border-radius:10px; }
     .skills-grid, .services-grid, .testi-grid{ grid-template-columns:1fr; }
     .work-preview{ display:none; }
-    .midnight-wrap{ grid-template-columns:1fr; gap:36px; }
-    .swiper-col{ max-width:280px; }
+    .cf{ height:360px; }
     .spotify-card{ max-width:280px; }
   }
 
@@ -1336,8 +1380,8 @@
 
     <div class="midnight-wrap">
       <div class="swiper-col">
-        <div class="swiper-stack" id="posterSwiper"></div>
-        <span class="swiper-hint">drag to browse →</span>
+        <div class="cf" id="posterSwiper" tabindex="0" aria-label="Poster carousel. Swipe or use the arrow keys."></div>
+        <span class="swiper-hint cf-hint">← swipe to browse →</span>
       </div>
 
       <div class="spotify-card" id="spotifyCard">
@@ -1549,8 +1593,8 @@
 
 <script>
   (function(){
-    var stack = document.getElementById('posterSwiper');
-    if(!stack) return;
+    var cf = document.getElementById('posterSwiper');
+    if(!cf) return;
 
     var posters = [
       { src: 'Images/posters/hanumankind.jpg', alt: 'Hanumankind — Big Dawgs poster' },
@@ -1568,67 +1612,112 @@
       { src: 'Images/posters/404.jpg', alt: '404 poster' }
     ];
 
-    var order = posters.map(function(_, i){ return i; });
+    var n = posters.length, items = [], prevD = [];
+    posters.forEach(function(po){
+      var el = document.createElement('div');
+      el.className = 'cf-item';
+      var im = document.createElement('img');
+      im.src = po.src; im.alt = po.alt; im.draggable = false; im.loading = 'lazy';
+      el.appendChild(im);
+      cf.appendChild(el);
+      items.push(el); prevD.push(0);
+    });
 
-    function render(){
-      stack.innerHTML = '';
-      order.forEach(function(originalIndex, displayIndex){
-        var card = document.createElement('div');
-        card.className = 'swiper-card';
-        card.style.zIndex = String(posters.length - displayIndex);
-        card.style.transform = 'translateY(' + (displayIndex * 7) + 'px) scale(' + (1 - displayIndex * 0.035) + ')';
-        card.style.opacity = displayIndex > 4 ? '0' : String(1 - displayIndex * 0.12);
-        var img = document.createElement('img');
-        img.src = posters[originalIndex].src;
-        img.alt = posters[originalIndex].alt;
-        img.draggable = false;
-        card.appendChild(img);
-        stack.appendChild(card);
+    var current = 0;      // snapped index (can grow past n, wraps in layout)
+    var pos = 0;          // live position while dragging
+    var isDown = false, startX = 0, moved = 0;
+
+    function wrap(d){
+      d = ((d % n) + n) % n;
+      return d > n / 2 ? d - n : d;
+    }
+
+    function layout(p){
+      var unit = 0.5 + 0.5 * Math.min(1, cf.clientWidth / 672);   // tighter spacing on small screens
+      var m = Math.min(1, cf.clientHeight / 440);                    // shrink posters with the box
+      items.forEach(function(el, i){
+        el.__m = m;
+        var d = wrap(i - p);
+        var ad = Math.abs(d), sign = d < 0 ? -1 : 1;
+        var x, ry, sc, op, shade;
+        if(ad <= 1){                               // between centre and first neighbour
+          x = sign * ad * 190 * unit;
+          ry = -sign * ad * 52;
+          sc = 1 - ad * 0.12;
+        } else {
+          x = sign * (190 + (ad - 1) * 78) * unit;
+          ry = -sign * 52;
+          sc = 0.88 - (ad - 1) * 0.05;
+        }
+        op = ad > 3.2 ? 0 : (ad > 2.2 ? 3.2 - ad : 1);
+        shade = Math.min(ad, 1);
+        // a poster that jumps from one end to the other must not sweep across
+        if(Math.abs(d - prevD[i]) > n / 2){
+          el.style.transition = 'none';
+          apply(el, x, ry, sc, op, shade, ad);
+          void el.offsetWidth;
+          el.style.transition = '';
+        } else {
+          apply(el, x, ry, sc, op, shade, ad);
+        }
+        prevD[i] = d;
       });
     }
-    render();
-
-    var isDown = false, startX = 0, activeCard = null;
-
-    function onDown(e){
-      if(isDown) return;
-      activeCard = stack.querySelector('.swiper-card');
-      if(!activeCard) return;
-      isDown = true;
-      startX = e.clientX;
-      activeCard.style.transition = 'none';
-      stack.setPointerCapture && e.pointerId != null && stack.setPointerCapture(e.pointerId);
+    function apply(el, x, ry, sc, op, shade, ad){
+      el.style.transform = 'translateX(' + x + 'px) rotateY(' + ry + 'deg) scale(' + (sc * (el.__m || 1)) + ')';
+      el.style.opacity = String(op);
+      el.style.zIndex = String(100 - Math.round(ad * 10));
+      el.style.filter = 'brightness(' + (1 - shade * 0.45) + ')';
+      el.style.setProperty('--shade', shade.toFixed(2));
+      el.style.pointerEvents = ad > 3.2 ? 'none' : 'auto';
     }
-    function onMove(e){
-      if(!isDown || !activeCard) return;
+
+    function go(i){ current = i; pos = i; layout(pos); }
+    layout(0);
+    window.addEventListener('resize', function(){ layout(pos); });
+
+    cf.addEventListener('pointerdown', function(e){
+      isDown = true; startX = e.clientX; moved = 0;
+      cf.classList.add('dragging');
+      cf.setPointerCapture && cf.setPointerCapture(e.pointerId);
+    });
+    cf.addEventListener('pointermove', function(e){
+      if(!isDown) return;
       var dx = e.clientX - startX;
-      activeCard.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx * 0.06) + 'deg)';
-      activeCard.style.opacity = String(1 - Math.min(Math.abs(dx) / 180, 1) * 0.7);
-    }
-    function onUp(e){
-      if(!isDown || !activeCard) return;
+      moved = Math.max(moved, Math.abs(dx));
+      pos = current - dx / 150;
+      layout(pos);
+    });
+    function end(e){
+      if(!isDown) return;
       isDown = false;
-      var dx = (e.clientX || startX) - startX;
-      var card = activeCard;
-      activeCard = null;
-      card.style.transition = 'transform .35s ease, opacity .35s ease';
-      if(Math.abs(dx) > 60){
-        var dir = dx > 0 ? 1 : -1;
-        card.style.transform = 'translateX(' + (dir * 400) + 'px) rotate(' + (dir * 25) + 'deg)';
-        card.style.opacity = '0';
-        setTimeout(function(){
-          order.push(order.shift());
-          render();
-        }, 260);
-      } else {
-        card.style.transform = 'translateX(0px) rotate(0deg)';
-        card.style.opacity = '1';
+      cf.classList.remove('dragging');
+      if(moved < 6){
+        // a tap: jump to the poster that was tapped
+        var t = document.elementFromPoint(e.clientX, e.clientY);
+        var idx = items.indexOf(t && t.closest ? t.closest('.cf-item') : null);
+        if(idx > -1) go(current + wrap(idx - current));
+        else go(current);
+        return;
       }
+      go(Math.round(pos));
     }
-
-    stack.addEventListener('pointerdown', onDown);
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
+    cf.addEventListener('pointerup', end);
+    cf.addEventListener('pointercancel', end);
+    cf.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ go(current + 1); e.preventDefault(); }
+      if(e.key === 'ArrowLeft'){ go(current - 1); e.preventDefault(); }
+    });
+    // trackpad / mouse-wheel horizontal swipe
+    var wheelLock = false;
+    cf.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) return;
+      e.preventDefault();
+      if(wheelLock) return;
+      wheelLock = true;
+      go(current + (e.deltaX > 0 ? 1 : -1));
+      setTimeout(function(){ wheelLock = false; }, 380);
+    }, { passive:false });
   })();
 </script>
 
