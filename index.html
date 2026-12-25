@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="Images/misc/favicon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#000000;
@@ -846,128 +846,122 @@
     color:var(--muted);
   }
 
-  /* music player: retro recorder device */
+  /* music player: handheld LCD device */
   .spotify-card{
     width:100%;
-    max-width:320px;
-    flex-shrink:0;
+    max-width:520px;
     display:flex;
     flex-direction:column;
-    gap:12px;
+    gap:14px;
     padding:14px 14px 16px;
-    border-radius:22px;
-    background:linear-gradient(180deg,#EDE6D5 0%,#DDD4BF 100%);
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.7), inset 0 -6px 0 rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.55);
-    color:#2B2B2B;
+    border-radius:34px;
+    background:linear-gradient(180deg,#F1F1F1 0%,#DCDCDC 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.55);
+    color:#1F2A30;
   }
-  .rec-screen{
-    position:relative;
-    aspect-ratio:1 / 1;
-    border-radius:12px;
+  .lcd{
+    border-radius:24px;
+    padding:14px 18px 12px;
+    background:#AFC9D8;
+    box-shadow:0 0 0 3px #EDEDED, inset 0 2px 6px rgba(0,0,0,.18);
+    font-family:'Silkscreen','JetBrains Mono',monospace;
+    color:#1F2A30;
+  }
+  .lcd-top{ display:flex; align-items:center; gap:14px; }
+  .lcd-art{
+    width:56px; height:56px; flex-shrink:0;
+    background:#111;
     overflow:hidden;
-    background:#141414;
-    box-shadow:inset 0 0 0 2px #2A2A2A, inset 0 6px 18px rgba(0,0,0,.6);
   }
-  .rec-screen img{
-    position:absolute; inset:0;
-    width:100%; height:100%;
-    object-fit:cover;
-    opacity:1;
+  .lcd-art img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(1) contrast(1.15); image-rendering:pixelated; }
+  .lcd-info{ flex:1; min-width:0; }
+  .lcd-text{
+    -webkit-mask-image:linear-gradient(to right,#000 80%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 80%,transparent 100%);
+    white-space:nowrap; overflow:hidden;
   }
-  .rec-screen::after{
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background:
-      linear-gradient(to bottom, rgba(0,0,0,.55) 0, transparent 28%, transparent 62%, rgba(0,0,0,.75) 100%),
-      repeating-linear-gradient(to bottom, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+  .lcd .track-title{ font-size:19px; font-weight:700; letter-spacing:.02em; line-height:1.25; }
+  .lcd .track-artist{ font-size:16px; color:#5B7482; letter-spacing:.04em; line-height:1.25; }
+  .lcd-eq{
+    display:flex; align-items:flex-end; gap:3px;
+    height:56px; flex-shrink:0;
   }
-  .rec-top{
-    position:absolute; top:10px; left:12px; right:12px; z-index:2;
-    display:flex; align-items:center; justify-content:space-between;
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px; letter-spacing:.04em;
-    color:#7BD88F;
-  }
-  .rec-status{ display:flex; align-items:center; gap:6px; }
-  .rec-led{ width:7px; height:7px; border-radius:50%; background:#5a2a26; }
-  .rec-playing .rec-led{ background:#FF4B3A; box-shadow:0 0 8px #FF4B3A; }
-  .spotify-like{
-    background:none; border:0; padding:0; cursor:pointer;
-    color:#C9D3CD; display:flex;
-  }
-  .spotify-like svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .spotify-like.liked{ color:#FF4B3A; }
-  .spotify-like.liked svg{ fill:#FF4B3A; }
-  .rec-track{
-    position:absolute; left:14px; right:14px; bottom:14px; z-index:2;
-    font-family:'JetBrains Mono', monospace;
-    color:#E9F3EC;
-    text-shadow:0 1px 6px rgba(0,0,0,.8);
-  }
-  .rec-track .track-title{ font-size:17px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rec-track .track-artist{ font-size:14.5px; color:#B8C6BD; }
-  .rec-speaker{
-    height:34px;
-    margin:0 2px;
-    background-image:radial-gradient(circle, #3a3a3a 1.3px, transparent 1.6px);
-    background-size:6px 6px;
-    opacity:.85;
-  }
-  .rec-controls{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    grid-template-rows:1fr 1fr;
-    gap:7px;
-    height:112px;
-  }
-  .rec-btn{
-    border:0; cursor:pointer;
-    border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    background:#C5D0CB;
-    color:#2B3A36;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(0,0,0,.18);
-    transition:transform .12s ease, filter .12s ease;
-  }
-  .rec-btn:hover{ filter:brightness(1.05); }
-  .rec-btn:active{ transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
-  .rec-btn svg{ width:16px; height:16px; fill:currentColor; }
-  .spotify-play{
-    grid-column:1 / 3; grid-row:1 / 3;
-    background:#F2503F;
-    color:#fff;
-    border-radius:10px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 rgba(0,0,0,.22);
-  }
-  .spotify-play svg{ width:34px; height:34px; }
-  .rec-stop{ grid-column:3; grid-row:2; }
-  .rec-stop svg{ width:15px; height:15px; }
-  .rec-skip{ grid-column:3; grid-row:1; display:grid; grid-template-columns:1fr 1fr; gap:7px; background:none; box-shadow:none; padding:0; }
-  .rec-skip .rec-btn{ border-radius:8px; }
-  .rec-base{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:2px 6px 0;
-  }
-  .rec-pills{ display:flex; gap:6px; }
-  .rec-pills span{ width:38px; height:7px; border-radius:4px; background:#2B2B2B; }
-  .rec-volume{ display:flex; align-items:center; gap:7px; color:#2B2B2B; }
-  .rec-vol-icon{ width:15px; height:15px; flex-shrink:0; }
-  .rec-vol{
-    position:relative; width:46px; height:9px; border-radius:5px;
-    background:#2B2B2B; cursor:pointer; overflow:hidden;
-  }
-  .rec-vol-fill{ height:100%; background:#F2503F; border-radius:5px; }
-  .rec-time{
-    display:flex; flex-direction:column; align-items:center; gap:7px;
-    padding-top:2px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px; color:#4a463d; letter-spacing:.04em;
-  }
+  .eq-col{ display:flex; flex-direction:column-reverse; gap:2px; width:9px; }
+  .eq-seg{ height:4px; background:rgba(31,42,48,.12); }
+  .eq-seg.on{ background:#1F2A30; }
+
   .spotify-progress{
-    width:70%; height:5px; border-radius:3px;
-    background:rgba(0,0,0,.15);
-    cursor:pointer; overflow:hidden;
+    position:relative;
+    height:22px;
+    margin-top:12px;
+    cursor:pointer;
   }
-  .spotify-progress-fill{ height:100%; width:0; background:#F2503F; }
+  .spotify-progress::before{
+    content:''; position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1.5px;
+    background:rgba(31,42,48,.25);
+  }
+  .spotify-progress-fill{
+    position:absolute; left:0; top:50%; height:3px; margin-top:-1.5px; width:0;
+    background:#1F2A30;
+  }
+  .spotify-progress-fill::after{
+    content:''; position:absolute; right:-7px; top:50%; width:14px; height:14px; margin-top:-7px;
+    background:#1F2A30;
+  }
+  .lcd-times{
+    display:flex; justify-content:space-between;
+    font-size:18px; font-weight:700; letter-spacing:.04em;
+  }
+
+  .dev-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:8px;
+    padding:0 6px;
+  }
+  .dev-grille{
+    width:34px; height:40px; flex-shrink:0;
+    background-image:radial-gradient(circle, #2B2B2B 1.4px, transparent 1.8px);
+    background-size:6px 6px;
+  }
+  .dev-group{
+    display:flex; align-items:center; gap:2px;
+    padding:4px;
+    border-radius:999px;
+    background:rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(0,0,0,.12);
+  }
+  .dev-btn{
+    width:42px; height:42px;
+    border:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 30%, #FFFFFF 0%, #E4E4E4 100%);
+    color:#1F2A30;
+    cursor:pointer;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 2px 3px rgba(0,0,0,.22);
+    transition:transform .12s ease;
+  }
+  .dev-btn:active{ transform:scale(.94); }
+  .dev-btn.big{ width:56px; height:56px; }
+  .dev-btn svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .dev-btn.big svg{ width:24px; height:24px; }
+  .dev-btn svg .f{ fill:currentColor; stroke:none; }
+  .dev-btn.active{ background:radial-gradient(circle at 50% 30%, #D6E6EF 0%, #AFC9D8 100%); }
+  .spotify-like.liked svg path{ fill:#1F2A30; }
+
+  @media (max-width:520px){
+    .spotify-card{ padding:10px 10px 14px; border-radius:28px; }
+    .lcd{ padding:12px 12px 10px; }
+    .lcd .track-title{ font-size:15px; }
+    .lcd .track-artist{ font-size:13px; }
+    .lcd-eq{ display:none; }
+    .dev-grille{ display:none; }
+    .dev-row{ justify-content:center; gap:3px; padding:0; }
+    .dev-group{ padding:3px; gap:1px; }
+    .dev-btn{ width:29px; height:29px; }
+    .dev-btn.big{ width:40px; height:40px; }
+    .dev-btn svg{ width:14px; height:14px; }
+    .dev-btn.big svg{ width:19px; height:19px; }
+  }
 
   /* testimonials */
   .testi-list{
@@ -1386,44 +1380,37 @@
 
       <div class="spotify-card" id="spotifyCard">
         <audio id="spotifyAudio" preload="metadata"></audio>
-        <div class="rec-screen">
-          <img id="spotifyArt" src="" alt="Album art">
-          <div class="rec-top">
-            <span class="rec-status"><span>PLAYING</span><span class="rec-led"></span></span>
-            <button class="spotify-like" id="spotifyLike" aria-label="Like">
-              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            </button>
+        <div class="lcd">
+          <div class="lcd-top">
+            <div class="lcd-art"><img id="spotifyArt" src="" alt="Album art"></div>
+            <div class="lcd-info">
+              <div class="lcd-text">
+                <div class="track-title" id="spotifyTitle"></div>
+                <div class="track-artist" id="spotifyArtist"></div>
+              </div>
+            </div>
+            <div class="lcd-eq" id="spotifyEq" aria-hidden="true"></div>
           </div>
-          <div class="rec-track">
-            <div class="track-title" id="spotifyTitle"></div>
-            <div class="track-artist" id="spotifyArtist"></div>
-          </div>
-        </div>
-
-        <div class="rec-speaker"></div>
-
-        <div class="rec-controls">
-          <button class="rec-btn spotify-play" id="spotifyPlay" aria-label="Play">
-            <svg id="spotifyPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-          <div class="rec-skip">
-            <button class="rec-btn" id="spotifyPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-            <button class="rec-btn" id="spotifyNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
-          </div>
-          <button class="rec-btn rec-stop" id="spotifyStop" aria-label="Stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
-        </div>
-
-        <div class="rec-base">
-          <div class="rec-pills"><span></span><span></span></div>
-          <div class="rec-volume">
-            <svg class="rec-vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-            <div class="rec-vol" id="spotifyVolBar" aria-label="Volume"><div class="rec-vol-fill" id="spotifyVolFill"></div></div>
-          </div>
-        </div>
-
-        <div class="rec-time">
-          <span id="spotifyTime">0:00 / 0:00</span>
           <div class="spotify-progress" id="spotifyProgress"><div class="spotify-progress-fill" id="spotifyProgressFill"></div></div>
+          <div class="lcd-times"><span id="spotifyTime">0:00</span><span id="spotifyDur">0:00</span></div>
+        </div>
+
+        <div class="dev-row">
+          <div class="dev-grille"></div>
+          <div class="dev-group">
+            <button class="dev-btn" id="spotifyRepeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+            <button class="dev-btn" id="spotifyShuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg></button>
+          </div>
+          <div class="dev-group">
+            <button class="dev-btn" id="spotifyPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path class="f" d="M6 5h2.5v14H6zM10 12l9-7v14z"/></svg></button>
+            <button class="dev-btn big" id="spotifyPlay" aria-label="Play"><svg id="spotifyPlayIcon" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11-7z"/></svg></button>
+            <button class="dev-btn" id="spotifyNext" aria-label="Next"><svg viewBox="0 0 24 24"><path class="f" d="M15.5 5H18v14h-2.5zM14 12 5 5v14z"/></svg></button>
+          </div>
+          <div class="dev-group">
+            <button class="dev-btn" id="spotifyAdd" aria-label="Add to library"><svg id="spotifyAddIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+            <button class="dev-btn spotify-like" id="spotifyLike" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+          </div>
+          <div class="dev-grille"></div>
         </div>
       </div>
     </div>
@@ -1738,23 +1725,50 @@
     var titleEl = document.getElementById('spotifyTitle');
     var artistEl = document.getElementById('spotifyArtist');
     var timeEl = document.getElementById('spotifyTime');
+    var durEl = document.getElementById('spotifyDur');
     var progressFill = document.getElementById('spotifyProgressFill');
     var progressBar = document.getElementById('spotifyProgress');
     var playBtn = document.getElementById('spotifyPlay');
     var playIcon = document.getElementById('spotifyPlayIcon');
-    var stopBtn = document.getElementById('spotifyStop');
-    var recScreen = card;
     var prevBtn = document.getElementById('spotifyPrev');
     var nextBtn = document.getElementById('spotifyNext');
     var likeBtn = document.getElementById('spotifyLike');
-    var volBar = document.getElementById('spotifyVolBar');
-    var volFill = document.getElementById('spotifyVolFill');
-    function paintBars(){}
+    var addBtn = document.getElementById('spotifyAdd');
+    var addIcon = document.getElementById('spotifyAddIcon');
+    var repeatBtn = document.getElementById('spotifyRepeat');
+    var shuffleBtn = document.getElementById('spotifyShuffle');
+    var eq = document.getElementById('spotifyEq');
 
-    var index = 0, isPlaying = false, volume = 75;
+    var index = 0, isPlaying = false, repeatOn = false, shuffleOn = false;
 
-    var PAUSE_ICON = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-    var PLAY_ICON = '<path d="M8 5v14l11-7z"/>';
+    var PAUSE_ICON = '<path class="f" d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+    var PLAY_ICON = '<path class="f" d="M8 5v14l11-7z"/>';
+    var ADD_ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>';
+    var DONE_ICON = '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>';
+
+    // equaliser: 7 columns of 8 segments, bounces while playing
+    var COLS = 7, SEGS = 8, eqCols = [];
+    var restLevels = [6, 4, 5, 3, 2, 3, 4];
+    for(var c = 0; c < COLS; c++){
+      var col = document.createElement('div');
+      col.className = 'eq-col';
+      for(var g = 0; g < SEGS; g++){
+        var seg = document.createElement('div');
+        seg.className = 'eq-seg';
+        col.appendChild(seg);
+      }
+      eq.appendChild(col); eqCols.push(col);
+    }
+    function setEq(levels){
+      eqCols.forEach(function(col, c){
+        for(var g = 0; g < SEGS; g++) col.children[g].classList.toggle('on', g < levels[c]);
+      });
+    }
+    setEq(restLevels);
+    setInterval(function(){
+      if(!isPlaying){ setEq(restLevels); return; }
+      setEq(eqCols.map(function(){ return 1 + Math.floor(Math.random() * SEGS); }));
+    }, 170);
 
     function fmt(s){
       if(!isFinite(s) || s < 0) s = 0;
@@ -1768,10 +1782,11 @@
       titleEl.textContent = t.title;
       artistEl.textContent = t.artist;
       audioEl.src = t.audio;
-      audioEl.volume = volume / 100;
       progressFill.style.width = '0%';
-      paintBars(0);
-      timeEl.textContent = '0:00 / 0:00';
+      timeEl.textContent = '0:00';
+      durEl.textContent = '0:00';
+      addBtn.classList.remove('active');
+      addIcon.innerHTML = ADD_ICON;
     }
 
     function setPlaying(playing){
@@ -1792,11 +1807,16 @@
 
     function updatePlayButtons(){
       playIcon.innerHTML = isPlaying ? PAUSE_ICON : PLAY_ICON;
-      card.classList.toggle('rec-playing', isPlaying);
     }
 
     function nextTrack(){
-      index = (index + 1) % tracks.length;
+      if(shuffleOn && tracks.length > 1){
+        var n;
+        do { n = Math.floor(Math.random() * tracks.length); } while(n === index);
+        index = n;
+      } else {
+        index = (index + 1) % tracks.length;
+      }
       renderTrack();
       setPlaying(true);
     }
@@ -1806,27 +1826,27 @@
       setPlaying(true);
     }
 
+    audioEl.addEventListener('loadedmetadata', function(){ durEl.textContent = fmt(audioEl.duration); });
     audioEl.addEventListener('timeupdate', function(){
       if(!audioEl.duration) return;
-      var pct = (audioEl.currentTime / audioEl.duration) * 100;
-      progressFill.style.width = pct + '%';
-      paintBars(pct);
-      timeEl.textContent = fmt(audioEl.currentTime) + ' / ' + fmt(audioEl.duration);
+      progressFill.style.width = (audioEl.currentTime / audioEl.duration) * 100 + '%';
+      timeEl.textContent = fmt(audioEl.currentTime);
+      durEl.textContent = fmt(audioEl.duration);
     });
-    audioEl.addEventListener('ended', nextTrack);
+    audioEl.addEventListener('ended', function(){
+      if(repeatOn){ audioEl.currentTime = 0; setPlaying(true); }
+      else nextTrack();
+    });
 
     playBtn.addEventListener('click', function(){ setPlaying(!isPlaying); });
-    stopBtn.addEventListener('click', function(){
-      setPlaying(false);
-      audioEl.currentTime = 0;
-      progressFill.style.width = '0%';
-      paintBars(0);
-    });
     nextBtn.addEventListener('click', nextTrack);
     prevBtn.addEventListener('click', prevTrack);
-
-    likeBtn.addEventListener('click', function(){
-      likeBtn.classList.toggle('liked');
+    repeatBtn.addEventListener('click', function(){ repeatOn = !repeatOn; repeatBtn.classList.toggle('active', repeatOn); });
+    shuffleBtn.addEventListener('click', function(){ shuffleOn = !shuffleOn; shuffleBtn.classList.toggle('active', shuffleOn); });
+    likeBtn.addEventListener('click', function(){ likeBtn.classList.toggle('liked'); likeBtn.classList.toggle('active'); });
+    addBtn.addEventListener('click', function(){
+      var on = addBtn.classList.toggle('active');
+      addIcon.innerHTML = on ? DONE_ICON : ADD_ICON;
     });
 
     progressBar.addEventListener('click', function(e){
@@ -1836,14 +1856,7 @@
       audioEl.currentTime = pct * audioEl.duration;
     });
 
-    volBar.addEventListener('click', function(e){
-      var rect = volBar.getBoundingClientRect();
-      volume = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      volFill.style.width = volume + '%';
-      audioEl.volume = volume / 100;
-    });
-
-    volFill.style.width = volume + '%';
+    audioEl.volume = 0.75;
     renderTrack();
   })();
 </script>
