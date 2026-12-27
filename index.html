@@ -2312,8 +2312,16 @@
   var spr = el('image', { href:'Images/misc/claude-buddy.png', x:-CW / 2, y:-CH, width:CW, height:CH }, cBody);
   spr.style.imageRendering = 'pixelated';
   var book = el('g', { visibility:'hidden' }, cBody);
-  el('polygon', { points:'-8,0 0,2 0,-7 -8,-9', fill:'#FFFFFF', stroke:'#BEBEBE', 'stroke-width':1 }, book);
-  var bookB = el('polygon', { points:'0,2 8,0 8,-9 0,-7', fill:'#F4F4F4', stroke:'#BEBEBE', 'stroke-width':1 }, book);
+  el('rect', { x:-12, y:-26, width:24, height:30, rx:1.5, fill:'#1F3A66', stroke:'#12264A', 'stroke-width':1 }, book);
+  el('rect', { x:-12, y:-26, width:3.4, height:30, rx:1.2, fill:'#12264A' }, book);
+  el('rect', { x:-7, y:-23, width:16.5, height:24, fill:'none', stroke:'#E8B93C', 'stroke-width':0.6 }, book);
+  var bt = [['HOW TO', -16.2, 4.6], ['BEAT', -9.6, 6.2], ['ChatGPT', -2.4, 4.4]];
+  bt.forEach(function(r){
+    var t = el('text', { x:1.2, y:r[1], 'text-anchor':'middle', fill:'#F6E7B4', 'font-family':'Space Grotesk, Inter, sans-serif', 'font-weight':700, 'font-size':r[2] }, book);
+    t.textContent = r[0];
+  });
+  el('rect', { x:-5.5, y:3.4, width:1, height:0, fill:'none' }, book);
+  var bookB = el('rect', { x:10, y:-25, width:3.2, height:28, fill:'#F4EFE2', stroke:'#BEBEBE', 'stroke-width':0.6 }, book);
   var pan = el('g', { visibility:'hidden' }, cBody);
   el('ellipse', { cx:0, cy:0, rx:9, ry:3.6, fill:'#3A3A3A' }, pan);
   el('line', { x1:8, y1:0, x2:19, y2:-2, stroke:'#3A3A3A', 'stroke-width':3, 'stroke-linecap':'round' }, pan);
@@ -2432,9 +2440,11 @@
     burst({ f0: 2200 + Math.random() * 2200, q: 1.4, dur: 0.035, gain: 0.5 });
     thump(900 + Math.random() * 400, 0.02, 0.08);
   }
+  // real recordings: page turn (played every 3-4s while reading) and snoring (looped while asleep)
+  var pageSfx = new Audio('audio/page-turn.mp3'); pageSfx.preload = 'auto'; pageSfx.volume = 0.9;
+  var snoreSfx = new Audio('audio/snoring.mp3'); snoreSfx.preload = 'auto'; snoreSfx.loop = true; snoreSfx.volume = 0.7;
   function pageFlip(){
-    burst({ f0: 500, f1: 3200, q: 0.9, dur: 0.38, attack: 0.06, gain: 0.28 });
-    burst({ f0: 2500, q: 1.2, dur: 0.06, gain: 0.18, delay: 0.3 });
+    try{ pageSfx.currentTime = 0; var pr = pageSfx.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
   }
   function chop(){
     burst({ type:'lowpass', f0: 2600, q: 0.7, dur: 0.05, gain: 0.7 });
@@ -2493,6 +2503,7 @@
   }
   function stopSound(){
     snd.timers.forEach(clearTimeout); snd.timers = [];
+    try{ snoreSfx.pause(); pageSfx.pause(); }catch(e){}
     if(AC){ fadeStop(sizzleNode); fadeStop(waterNode); }
     sizzleNode = null; waterNode = null;
   }
@@ -2508,7 +2519,7 @@
   }
   function loopSnore(){
     if(snd.act !== 'sleep') return;
-    snoreCycle(); later(loopSnore, 4200 + Math.random() * 500);
+    try{ snoreSfx.currentTime = 0; var pr = snoreSfx.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
   }
   function loopCook(){
     if(snd.act !== 'cook') return;
@@ -2637,9 +2648,9 @@
 
     book.setAttribute('visibility', c.act === 'read' ? 'visible' : 'hidden');
     if(c.act === 'read'){
-      book.setAttribute('transform', 'scale(' + flip + ' 1) translate(-16 -9)');
+      book.setAttribute('transform', 'scale(' + flip + ' 1) translate(-20 -1)');
       var fl = (now - c.flipAt) < 350 ? 0.15 + 0.85 * Math.abs(Math.cos((now - c.flipAt) / 350 * Math.PI)) : 1;
-      bookB.setAttribute('transform', 'scale(' + fl.toFixed(2) + ' 1)');
+      bookB.setAttribute('transform', 'translate(10 0) scale(' + fl.toFixed(2) + ' 1) translate(-10 0)');
     }
     pan.setAttribute('visibility', c.act === 'cook' ? 'visible' : 'hidden');
     if(c.act === 'cook') pan.setAttribute('transform', 'scale(' + flip + ' 1) translate(-22 -11) rotate(' + (Math.sin(t * 6) * 4) + ')');
